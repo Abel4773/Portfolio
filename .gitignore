@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable working files (screenshots, caches, unused decision drafts)
+.impeccable/review/
+.impeccable/hook.cache.json
+.impeccable/questions/

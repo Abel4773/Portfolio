@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:57:50.503Z",
+  "title": "Design System: Abel Habtu",
+  "extensions": {
+    "colorMeta": {
+      "trance": {
+        "role": "primary",
+        "displayName": "Trance Ultramarine",
+        "canonical": "oklch(47.3% 0.299 268)",
+        "tonalRamp": [
+          "#04003d",
+          "#120088",
+          "#1f00cc",
+          "#2c2bff",
+          "#425eff",
+          "#638fff",
+          "#91beff",
+          "#ccecff"
+        ]
+      },
+      "indigo": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "oklch(25.8% 0.153 271)",
+        "tonalRamp": [
+          "#040725",
+          "#151c57",
+          "#2a3789",
+          "#4457b5",
+          "#6379dc",
+          "#879ffa",
+          "#b0c5ff",
+          "#dfedff"
+        ]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Acid Lime",
+        "canonical": "oklch(94.0% 0.210 120)",
+        "tonalRamp": [
+          "#070e00",
+          "#1d2c00",
+          "#374c00",
+          "#536e00",
+          "#739100",
+          "#95b500",
+          "#bcd763",
+          "#e6f8b7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(16.9% 0.056 283)",
+        "tonalRamp": [
+          "#0a0a14",
+          "#232237",
+          "#3e3f5c",
+          "#5d5d80",
+          "#7e7ea3",
+          "#a0a2c4",
+          "#c5c6e2",
+          "#ecedfe"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "oklch(37.0% 0.081 286)",
+        "tonalRamp": [
+          "#0a0918",
+          "#23203f",
+          "#3f3b66",
+          "#5e5a8c",
+          "#7e7bb0",
+          "#a19fd1",
+          "#c6c4ed",
+          "#ececff"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "canonical": "oklch(48.1% 0.073 288)",
+        "tonalRamp": [
+          "#0b0917",
+          "#24213c",
+          "#413c63",
+          "#5f5a88",
+          "#807cac",
+          "#a39fcc",
+          "#c7c4e9",
+          "#edecff"
+        ]
+      },
+      "lilac": {
+        "role": "neutral",
+        "displayName": "Lilac Day",
+        "canonical": "oklch(95.6% 0.023 294)",
+        "tonalRamp": [
+          "#0b0a0f",
+          "#25242c",
+          "#42404c",
+          "#625f6d",
+          "#83808f",
+          "#a5a3b1",
+          "#c9c7d3",
+          "#efedf4"
+        ]
+      },
+      "lilac-2": {
+        "role": "neutral",
+        "displayName": "Lilac Two",
+        "canonical": "oklch(91.2% 0.046 292)",
+        "tonalRamp": [
+          "#0b0a12",
+          "#252234",
+          "#423e56",
+          "#615d79",
+          "#837e9c",
+          "#a5a1bd",
+          "#c9c6dd",
+          "#eeecfb"
+        ]
+      },
+      "lilac-3": {
+        "role": "neutral",
+        "displayName": "Lilac Three",
+        "canonical": "oklch(85.5% 0.078 291)",
+        "tonalRamp": [
+          "#0b0817",
+          "#25203d",
+          "#423b64",
+          "#61598a",
+          "#827aad",
+          "#a59ece",
+          "#c9c4ea",
+          "#eeebff"
+        ]
+      },
+      "on-trance-2": {
+        "role": "neutral",
+        "displayName": "Trance Mist",
+        "canonical": "oklch(84.3% 0.083 289)",
+        "tonalRamp": [
+          "#0b0818",
+          "#251f3f",
+          "#413b67",
+          "#60598d",
+          "#817ab1",
+          "#a39ed1",
+          "#c7c4ed",
+          "#edebff"
+        ]
+      },
+      "lime-hover": {
+        "role": "secondary",
+        "displayName": "Lime Hover",
+        "canonical": "#e6ff7a"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "rgba(13, 10, 38, 0.14)"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "rgba(13, 10, 38, 0.32)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Command",
+        "purpose": "The uppercase induction command on the trance only."
+      },
+      "headline-xl": {
+        "displayName": "Headline XL",
+        "purpose": "Project titles and the wake-up heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home section headings, next-project link, big score readouts."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Work-row titles, sticky chapter headings, contact email."
+      },
+      "callout": {
+        "displayName": "Callout",
+        "purpose": "Pull findings in chapters; project hero lede at 500."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Section ledes at 40 to 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at a 68ch measure; tabular numerals."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Meta, captions, table text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, pills, legends; sentence case, never tracked."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 14px 34px -18px rgba(13, 10, 38, 0.45), 0 2px 6px rgba(13, 10, 38, 0.08)",
+        "purpose": "Fixed site bar pills."
+      },
+      {
+        "name": "panel",
+        "value": "0 30px 60px -35px rgba(13, 10, 38, 0.8)",
+        "purpose": "Under the ink suggestion panel on lilac."
+      },
+      {
+        "name": "lime-glow",
+        "value": "0 10px 30px -12px rgba(216, 255, 58, 0.65)",
+        "purpose": "Under the lime button only."
+      },
+      {
+        "name": "hang",
+        "value": "drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35))",
+        "purpose": "The pocket watch hanging over the trance field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared easing for every transition and entrance."
+      },
+      {
+        "name": "state",
+        "value": "0.25s",
+        "purpose": "Button, segmented and link state changes."
+      },
+      {
+        "name": "row",
+        "value": "0.45s",
+        "purpose": "Work-row arrow rotation."
+      },
+      {
+        "name": "spiral-spin",
+        "value": "14s linear infinite, reverse rotation",
+        "purpose": "Trance spiral; pausable; removed under reduced motion."
+      },
+      {
+        "name": "watch-swing",
+        "value": "2.6s ease-in-out infinite alternate, +/-16deg",
+        "purpose": "Pocket watch pendulum; pausable; hidden under reduced motion and below 560px."
+      },
+      {
+        "name": "drift-in",
+        "value": "1.2s ease-out, from opacity 0.2, blur 4px, tracking 0.06em",
+        "purpose": "Induction lines."
+      },
+      {
+        "name": "breathe",
+        "value": "5.2s ease-in-out infinite, scale 1 to 1.035",
+        "purpose": "The shown command."
+      },
+      {
+        "name": "snap",
+        "value": "0.75s ease-out circular clip-path reveal in lilac",
+        "purpose": "Waking from the trance, centred on the pressed button."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions collapse to 0.001ms",
+        "purpose": "Global prefers-reduced-motion override."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "680px"
+      },
+      {
+        "name": "demo",
+        "value": "760px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      }
+    ],
+    "focusRing": "3px solid lime outline, 3px offset, 6px ink halo (box-shadow 0 0 0 6px ink)",
+    "container": {
+      "maxWidth": "1280px",
+      "measure": "68ch"
+    }
+  },
+  "components": [
+    {
+      "name": "Lime Button",
+      "kind": "button",
+      "refersTo": "button-lime",
+      "description": "Primary command on the trance and dark grounds.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn ds-btn-lime\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"m4 7 8 6 8-6\"/></svg>Snap out of it</button></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-dark{background:var(--indigo);padding:24px;} .ds-btn{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0.75em 1.35em;border-radius:999px;border:2px solid currentColor;font-family:var(--text);font-weight:700;font-size:1rem;cursor:pointer;background:transparent;transition:background-color .25s var(--ease-out),color .25s var(--ease-out),transform .25s var(--ease-out);} .ds-btn-lime{background:var(--lime);border-color:var(--lime);color:var(--ink);box-shadow:0 10px 30px -12px rgba(216,255,58,0.65);} .ds-btn-lime:hover{background:#e6ff7a;border-color:#e6ff7a;transform:translateY(-2px);} .ds-btn:active{transform:translateY(0) scale(0.98);} .ds-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on lilac reading surfaces; turns ultramarine on hover.",
+      "html": "<button class=\"ds-btn ds-btn-ink\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"m4 7 8 6 8-6\"/></svg>Email Abel</button>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-btn{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0.75em 1.35em;border-radius:999px;border:2px solid currentColor;font-family:var(--text);font-weight:700;font-size:1rem;cursor:pointer;background:transparent;transition:background-color .25s var(--ease-out),color .25s var(--ease-out),transform .25s var(--ease-out);} .ds-btn-ink{background:var(--ink);border-color:var(--ink);color:var(--lilac);} .ds-btn-ink:hover{background:var(--trance);border-color:var(--trance);transform:translateY(-2px);} .ds-btn:active{transform:translateY(0) scale(0.98);} .ds-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on lilac; fills ink on hover.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Download CV</button>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-btn{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0.75em 1.35em;border-radius:999px;border:2px solid currentColor;font-family:var(--text);font-weight:700;font-size:1rem;cursor:pointer;background:transparent;transition:background-color .25s var(--ease-out),color .25s var(--ease-out),transform .25s var(--ease-out);} .ds-btn-outline{color:var(--ink);} .ds-btn-outline:hover{background:var(--ink);color:var(--lilac);transform:translateY(-2px);} .ds-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Ghost Light Button",
+      "kind": "button",
+      "refersTo": "button-ghost-light",
+      "description": "Secondary action on dark grounds.",
+      "html": "<div class=\"ds-dark\"><a href=\"#\" class=\"ds-btn ds-btn-ghost\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"m4 7 8 6 8-6\"/></svg>Hire me anyway</a></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-dark{background:var(--indigo);padding:24px;} .ds-btn{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0.75em 1.35em;border-radius:999px;border:2px solid currentColor;font-family:var(--text);font-weight:700;font-size:1rem;cursor:pointer;background:transparent;transition:background-color .25s var(--ease-out),color .25s var(--ease-out),transform .25s var(--ease-out);text-decoration:none;} .ds-btn-ghost{color:var(--lilac);} .ds-btn-ghost:hover{background:rgba(241,238,255,0.12);transform:translateY(-2px);} .ds-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Site Bar",
+      "kind": "nav",
+      "refersTo": "sitebar-pill",
+      "description": "Fixed floating pills: name with spiral mark, and section links that fill ink when current.",
+      "html": "<header class=\"ds-bar\"><a href=\"#\" class=\"ds-name\"><svg width=\"26\" height=\"26\" viewBox=\"-10 -10 20 20\" aria-hidden=\"true\"><circle r=\"10\" fill=\"#e2ddff\"/><circle r=\"6.5\" fill=\"none\" stroke=\"#2a1bff\" stroke-width=\"2.4\"/><circle r=\"2.5\" fill=\"#2a1bff\"/></svg>Abel Habtu</a><nav class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;background:var(--lilac-2);} .ds-name{display:inline-flex;align-items:center;gap:.55em;font-family:var(--display);font-weight:750;font-size:1.05rem;letter-spacing:-0.01em;text-decoration:none;padding:.45em .9em .45em .5em;border-radius:999px;background:var(--lilac);color:var(--ink);box-shadow:0 14px 34px -18px rgba(13,10,38,.45),0 2px 6px rgba(13,10,38,.08);} .ds-links{display:flex;gap:.5rem;padding:.3rem;border-radius:999px;background:var(--lilac);box-shadow:0 14px 34px -18px rgba(13,10,38,.45),0 2px 6px rgba(13,10,38,.08);} .ds-links a{padding:.4em .95em;border-radius:999px;text-decoration:none;font-family:var(--text);font-weight:650;font-size:.95rem;color:var(--ink);transition:background-color .2s,color .2s;} .ds-links a:hover,.ds-links a[aria-current=page]{background:var(--ink);color:var(--lilac);} .ds-links a:focus-visible,.ds-name:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Motion Chip",
+      "kind": "chip",
+      "refersTo": "chip-control",
+      "description": "Translucent pause control for looping motion on the trance.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-chip\" aria-pressed=\"false\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5v14M15 5v14\"/></svg>Pause the spiral</button></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-dark{background:var(--indigo);padding:24px;} .ds-chip{display:inline-flex;align-items:center;gap:.45em;padding:.5em .95em;border-radius:999px;border:1.5px solid rgba(241,238,255,.45);background:rgba(13,10,38,.45);color:var(--lilac);font-family:var(--text);font-size:.875rem;font-weight:650;cursor:pointer;transition:background-color .2s,border-color .2s;} .ds-chip svg{width:1em;height:1em;} .ds-chip:hover{background:rgba(13,10,38,.75);border-color:var(--lilac);} .ds-chip:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Result Pills",
+      "kind": "chip",
+      "refersTo": "pill-pass",
+      "description": "Test outcome pills in data tables: pass, partial, open.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-pill ds-pass\">Pass</span><span class=\"ds-pill ds-partial\">Partial</span><span class=\"ds-pill ds-open\">Open</span></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-row{display:flex;gap:8px;} .ds-pill{display:inline-block;padding:.1em .6em;border-radius:999px;font-family:var(--text);font-weight:700;font-size:.8rem;} .ds-pass{background:var(--lime);color:var(--ink);} .ds-partial{background:var(--lilac-3);color:var(--ink);} .ds-open{border:1.5px solid var(--ink-3);color:var(--ink-2);}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented-option-active",
+      "description": "Pill toggle group inside suggestion panels; active option is lime on ink.",
+      "html": "<div class=\"ds-dark\"><div class=\"ds-seg\" role=\"group\" aria-label=\"Measure\"><button aria-pressed=\"true\">Comments</button><button aria-pressed=\"false\">Task time</button><button aria-pressed=\"false\">Errors</button></div></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-dark{background:var(--ink);padding:24px;} .ds-seg{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:999px;background:rgba(241,238,255,.1);border:1px solid rgba(241,238,255,.2);} .ds-seg button{border:0;background:transparent;color:var(--on-trance-2);padding:.5em 1em;border-radius:999px;font-family:var(--text);font-weight:700;font-size:.92rem;min-height:2.5rem;cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out);} .ds-seg button:hover{color:var(--lilac);} .ds-seg button[aria-pressed=true]{background:var(--lime);color:var(--ink);} .ds-seg button:focus-visible{outline:3px solid var(--lime);outline-offset:3px;box-shadow:0 0 0 6px var(--ink);}"
+    },
+    {
+      "name": "Suggestion Panel",
+      "kind": "card",
+      "refersTo": "suggestion-panel",
+      "description": "Each project's one interactive demo: ink panel, lime Try it badge, live text readout.",
+      "html": "<div class=\"ds-page\"><div class=\"ds-suggest\" role=\"group\" aria-label=\"Fold the trailer\"><div class=\"ds-head\"><div><h3>Fold the trailer</h3><p>Switch modes to see how the lock carries the load.</p></div><span class=\"ds-badge\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 0 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.5 15a1.5 1.5 0 0 1 2.4-1.8L8 14.5\"/></svg>Try it</span></div><p class=\"ds-out\">Ride mode locks unaided <b>10 of 10</b> times.</p></div></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-page{background:var(--lilac);padding:24px;} .ds-suggest{background:var(--ink);color:var(--lilac);border-radius:22.4px;padding:clamp(1.25rem,3vw,2.25rem);display:grid;gap:1.5rem;box-shadow:0 30px 60px -35px rgba(13,10,38,.8);font-family:var(--text);} .ds-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;} .ds-head h3{margin:0;font-family:var(--display);font-weight:750;font-size:1.8rem;line-height:1.02;letter-spacing:-0.025em;} .ds-head p{margin:.5rem 0 0;color:var(--on-trance-2);font-size:.88rem;} .ds-badge{display:inline-flex;align-items:center;gap:.45em;font-size:.8rem;font-weight:800;color:var(--ink);background:var(--lime);padding:.3em .75em;border-radius:999px;} .ds-badge svg{width:1em;height:1em;} .ds-out{margin:0;} .ds-out b{color:var(--lime);}"
+    },
+    {
+      "name": "Work Row",
+      "kind": "custom",
+      "refersTo": "work-row-arrow",
+      "description": "Ruled project row: title and meta, the finding with a lime-highlighted number, rotating circular arrow.",
+      "html": "<div class=\"ds-page\"><a href=\"#\" class=\"ds-row\"><div><h3>NHS App with adults 65+</h3><p class=\"ds-meta\">FTRM · usability study · group</p></div><p class=\"ds-find\">Prescription reordering caused <b>the most errors</b> across ten participants.</p><span class=\"ds-arrow\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a></div>",
+      "css": ":host{--trance:#2a1bff;--indigo:#120a6b;--ink:#0d0a26;--ink-2:#3d3868;--ink-3:#5c5785;--lilac:#f1eeff;--lilac-2:#e2ddff;--lilac-3:#cfc7ff;--lime:#d8ff3a;--on-trance-2:#c9c3ff;--ease-out:cubic-bezier(0.16,1,0.3,1);--display:'Bricolage Grotesque Variable','Hanken Grotesk Variable',sans-serif;--text:'Hanken Grotesk Variable',system-ui,sans-serif;} .ds-page{background:var(--lilac);padding:0 24px;border-top:2px solid var(--ink);border-bottom:1px solid rgba(13,10,38,.32);font-family:var(--text);color:var(--ink);} .ds-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 2.5rem;gap:2rem;align-items:center;padding:2rem 0;text-decoration:none;color:inherit;} .ds-row h3{margin:0;font-family:var(--display);font-weight:750;font-size:2rem;line-height:1.02;letter-spacing:-0.03em;} .ds-meta{margin:.5rem 0 0;color:var(--ink-3);font-size:.88rem;font-weight:600;} .ds-find{margin:0;color:var(--ink-2);} .ds-find b{color:var(--ink);background:linear-gradient(transparent 60%,var(--lime) 60%);} .ds-arrow{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);transition:background-color .3s,color .3s,transform .45s var(--ease-out);} .ds-row:hover .ds-arrow,.ds-row:focus-visible .ds-arrow{background:var(--ink);color:var(--lime);transform:rotate(-45deg);} .ds-row:focus-visible{outline:3px solid var(--lime);outline-offset:6px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Trance and the Debrief",
+    "overview": "The site runs in two states. The trance is a drenched indigo field with a rotating Archimedean spiral, lilac type, and one acid-lime command chanted at enormous scale. The debrief is daylight: a pale lilac ground, near-black ink type, ultramarine structure, and the same lime demoted to a highlighter pen on the findings. Everything the visitor reads after the landing lives in daylight; the trance comes back only where there is something to do (the interactive \"suggestion\" panels) and at the closing wake-up call.\n\nDensity is editorial rather than dashboard: wide variable-width Bricolage Grotesque headlines over a quiet Hanken Grotesk body held to readable measures, sections divided by heavy ink rules instead of boxed into cards. The world's own ornaments are the spiral (as the landing field, the logo mark and the contact backdrop) and the swinging pocket watch; nothing else decorates. Numbers are tabular everywhere because the evidence is the point.\n\nThe system's one firm visual refusal, set by the direction contract and kept by the build: no name-plus-card-grid portfolio. Work is a ruled list of findings, not a wall of thumbnails.",
+    "keyCharacteristics": [
+      "Two grounds, one switch: indigo/ultramarine/ink for trance and interaction, lilac for reading.",
+      "Acid lime is a command colour and a highlighter, never a decorative fill.",
+      "Variable-width display type used expressively (the chant's Ds widen and thicken one by one).",
+      "Ruled, not boxed: 2px ink rules carry section structure.",
+      "Everything you press is a full pill.",
+      "Every looping motion has a pause, and reduced motion removes it entirely."
+    ],
+    "rules": [
+      {
+        "name": "The Command Rule",
+        "body": "Lime is for the command and the evidence. On lilac it never carries text; it sits behind ink as a fill or highlighter. If a lime element is not something to press or a finding to notice, it is the wrong colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two States Rule",
+        "body": "Dark grounds (indigo, trance, ink) mean trance or interaction; lilac means reading. A new reading surface goes on lilac; a new interactive demo goes in an ink suggestion panel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Emphasis in display type comes from the width and weight axes, not from colour or effects: the chant's final Ds each grow wider (width 78 plus 6 per letter), heavier (600 plus 50) and larger (plus 5%). Keep any new emphasis inside the variable axes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Numerals are tabular site-wide; right-align numeric table columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uneven Split Rule",
+        "body": "Section-level two-column layouts weight one side. Equal columns are kept for paired evidence only (photo pairs, before-and-after histograms, the archive list).",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Daylight Rule",
+        "body": "On lilac, structure is drawn with rules; only floating navigation and interactive ink panels lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep lime to commands, primary actions, highlighted findings, selection and focus (The Command Rule).",
+      "**Do** put every new interactive demo in an ink suggestion panel with its \"Try it\" badge and a live text readout.",
+      "**Do** highlight the one key number in a finding with the lime underlay (bottom 40% of the line), ink text on top.",
+      "**Do** divide sections and lists with 2px ink rules and 1px strong rules between rows.",
+      "**Do** make every pressable control a full pill or circle, at least 2.5rem tall (3rem for buttons).",
+      "**Do** give any looping motion a visible pause control and remove it under reduced motion; use the shared ease-out `cubic-bezier(0.16, 1, 0.3, 1)` for transitions.",
+      "**Do** use the drawn 24px stroke icon set for every icon."
+    ],
+    "donts": [
+      "**Don't** set lime text on lilac; it fails contrast. Lime goes behind ink there.",
+      "**Don't** lay work out as a thumbnail card grid; work is a ruled list of findings.",
+      "**Don't** add ornaments beyond the spiral and the pocket watch.",
+      "**Don't** use uppercase or letter-spaced labels; the only uppercase in the system is the induction command.",
+      "**Don't** split section-level text and content 50/50; weight one column (The Uneven Split Rule).",
+      "**Don't** lift reading surfaces with shadows; only the site bar, the suggestion panel and the lime button carry shadow."
+    ]
+  }
+}

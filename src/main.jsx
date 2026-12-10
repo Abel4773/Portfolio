@@ -1,10 +1,15 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/hanken-grotesk';
+import './styles.css';
+import App from './App.jsx';
+import { RouterProvider } from './lib/router.jsx';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <RouterProvider>
+      <App />
+    </RouterProvider>
   </React.StrictMode>,
-)
+);
