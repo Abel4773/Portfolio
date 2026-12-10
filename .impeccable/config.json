@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "avenir",
+        "createdAt": "2026-12-10T16:12:56.942Z",
+        "reason": "Claude: public/visualizer is a vendored build of the separate Spotify-visualizer app with its own XP styling, not part of the portfolio design system"
+      }
+    ]
+  }
+}

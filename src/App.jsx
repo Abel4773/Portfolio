@@ -6,6 +6,7 @@ import ToolTrailer from './pages/work/ToolTrailer.jsx';
 import NhsApp from './pages/work/NhsApp.jsx';
 import CrashData from './pages/work/CrashData.jsx';
 import HappySongs from './pages/work/HappySongs.jsx';
+import SpotifyViz from './pages/work/SpotifyViz.jsx';
 import WakeUp from './components/WakeUp.jsx';
 import { PROJECTS } from './content.jsx';
 
@@ -14,7 +15,9 @@ const PAGES = {
   'nhs-app': NhsApp,
   'crash-data': CrashData,
   'happy-songs': HappySongs,
+  'spotify-visualizer': SpotifyViz,
 };
+const EXTRA_TITLES = { 'spotify-visualizer': 'Spotify Particle Visualizer' };
 
 const BASE_TITLE = 'Abel Habtu: designer, behaviour science, how things break';
 
@@ -43,7 +46,8 @@ export default function App() {
 
   useEffect(() => {
     const p = PROJECTS.find((x) => x.slug === slug);
-    document.title = p ? `${p.title} | Abel Habtu` : Page === NotFound ? `Not found | Abel Habtu` : BASE_TITLE;
+    const t = p?.title || EXTRA_TITLES[slug];
+    document.title = t ? `${t} | Abel Habtu` : Page === NotFound ? `Not found | Abel Habtu` : BASE_TITLE;
   }, [slug, Page]);
 
   // Honour #hash links on first load.

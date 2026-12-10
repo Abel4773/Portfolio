@@ -81,9 +81,8 @@ export const ARCHIVE = [
     year: '2025',
     text: 'Audio-reactive visuals driven by whatever you play. Version 1 was a custom WebGL engine; version 2 moved to Butterchurn so it runs on ordinary laptops. Try it with your microphone, no account needed.',
     links: [
-      { label: 'Open the visualiser', href: '/visualizer/' },
+      { label: 'Case study and live demo', href: '/work/spotify-visualizer' },
       { label: 'Source on GitHub', href: 'https://github.com/Abel4773/Spotify-visualizer' },
-      { label: 'Case study', href: '/terminal/' },
     ],
   },
   {
