@@ -1,0 +1,183 @@
+/* Happy songs: a statistics plate. Warm paper, sage and charcoal layers, one coral accent.
+   References: layered 3D ridgelines with linked points; a hand-drawn move tree. */
+
+.proj--happy-songs {
+  --sage: #8fa98a;
+  --sage-deep: #5f7a5b;
+  --charcoal: #2e2f33;
+  --stone: #c9c5bb;
+  --coral: #e5694e;
+  --lilac: #efebe2;
+  --lilac-2: #e3ded2;
+  --lilac-3: #d5dccf;
+  --ink: #2e2f33;
+  --ink-2: #4a4b50;
+  --ink-3: #6b6b68;
+  --trance: #5f7a5b;
+  --lime: #e5694e;
+  --on-trance-2: #d5dccf;
+  --rule: rgba(46, 47, 51, 0.14);
+  --rule-strong: rgba(46, 47, 51, 0.32);
+  --radius: 6px;
+}
+.proj--happy-songs .proj-hero {
+  background: transparent;
+}
+.proj--happy-songs .proj-hero h1 {
+  font-variation-settings: 'wdth' 90, 'opsz' 96;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.proj--happy-songs .proj-hero__lede b,
+.proj--happy-songs .callout b {
+  background: transparent;
+  color: var(--coral);
+  box-shadow: none;
+  text-decoration: underline 0.12em var(--coral);
+  text-underline-offset: 0.18em;
+}
+.proj--happy-songs .meta dt {
+  color: var(--sage-deep);
+}
+.proj--happy-songs .suggest {
+  background: var(--charcoal);
+}
+.proj--happy-songs .suggest__out b {
+  color: var(--coral);
+}
+.proj--happy-songs .coef__bar {
+  background: var(--sage);
+}
+.proj--happy-songs .coef__bar.is-neg {
+  background: var(--coral);
+}
+.proj--happy-songs .next-proj {
+  background: var(--charcoal);
+  color: var(--lilac);
+}
+
+/* Ridgelines */
+.ridges svg {
+  max-width: 980px;
+}
+.ridge__fill {
+  stroke: var(--charcoal);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.ridge--charcoal .ridge__fill {
+  fill: var(--charcoal);
+}
+.ridge--grey .ridge__fill {
+  fill: var(--stone);
+}
+.ridge--sage .ridge__fill {
+  fill: var(--sage);
+}
+.ridge--coral .ridge__fill {
+  fill: var(--coral);
+}
+.ridge__base {
+  stroke: var(--charcoal);
+  stroke-width: 1.5;
+}
+.ridge__label {
+  font-weight: 700;
+  font-size: 14px;
+  fill: var(--ink);
+}
+.ridge__sd,
+.ridge__tick,
+.ridge__axis {
+  font-size: 12px;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.ridge__link {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.ridge__pt {
+  fill: #fff;
+  stroke: var(--charcoal);
+  stroke-width: 2;
+}
+.ridges__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 680px) {
+  .ridges {
+    overflow-x: auto;
+  }
+  .ridges svg {
+    min-width: 620px;
+  }
+}
+
+/* Forking paths */
+.fork__edge {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.25;
+  transition: stroke-width 0.25s, stroke 0.25s;
+}
+.fork__edge.is-lit {
+  stroke: var(--charcoal);
+  stroke-width: 3;
+}
+.fork__edge.is-drop {
+  stroke-dasharray: 4 4;
+}
+.fork__hit {
+  fill: transparent;
+}
+.fork__node {
+  cursor: pointer;
+  outline: none;
+}
+.fork__node circle:not(.fork__hit),
+.fork__node rect {
+  stroke: var(--charcoal);
+  stroke-width: 2;
+}
+.fork__node--step circle:not(.fork__hit) {
+  fill: var(--charcoal);
+}
+.fork__node--test circle:not(.fork__hit) {
+  fill: var(--sage);
+}
+.fork__node--null circle:not(.fork__hit),
+.fork__node--drop circle:not(.fork__hit) {
+  fill: var(--lilac);
+}
+.fork__node--find rect {
+  fill: var(--coral);
+}
+.fork__node.is-sel circle:not(.fork__hit),
+.fork__node.is-sel rect {
+  stroke-width: 4;
+}
+.fork__node:focus-visible .fork__hit {
+  stroke: var(--charcoal);
+  stroke-dasharray: 3 3;
+}
+.fork__label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fork__node--drop .fork__label {
+  fill: var(--ink-3);
+  font-style: italic;
+}
+
+.proj--happy-songs .sig > div.is-sig {
+  background: var(--coral);
+  color: var(--charcoal);
+}

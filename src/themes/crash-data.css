@@ -1,0 +1,288 @@
+/* Crash data: an illustrated editorial. Sky blue and cream, emergency red, navy ink,
+   a chunky soft serif. References: a treemap inside a shopping trolley; a red annotated tower. */
+
+.proj--crash-data {
+  --red: #e0372b;
+  --red-dark: #8d1d16;
+  --navy: #1b2a4e;
+  --sky: #bcdcf2;
+  --cream: #f6efe3;
+  --blush: #f4a49b;
+  --lilac: #f3ede2;
+  --lilac-2: #bcdcf2;
+  --lilac-3: #d9e9f5;
+  --ink: #1b2a4e;
+  --ink-2: #34426a;
+  --ink-3: #56638a;
+  --trance: #e0372b;
+  --lime: #bcdcf2;
+  --on-trance-2: #c7d4ec;
+  --rule: rgba(27, 42, 78, 0.14);
+  --rule-strong: rgba(27, 42, 78, 0.32);
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --display: var(--serif);
+}
+.proj--crash-data .proj-hero {
+  background: var(--sky);
+  border-bottom: 3px solid var(--navy);
+}
+.proj--crash-data h1,
+.proj--crash-data h2,
+.proj--crash-data h3 {
+  font-family: var(--serif);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+}
+.proj--crash-data .proj-hero h1 {
+  color: var(--red);
+  line-height: 0.95;
+}
+.proj--crash-data .proj-hero__lede {
+  font-family: var(--text);
+  font-weight: 500;
+}
+.proj--crash-data .proj-hero__lede b,
+.proj--crash-data .callout b {
+  background: transparent;
+  color: var(--red);
+  box-shadow: inset 0 -0.18em 0 var(--cream);
+}
+.proj--crash-data .callout {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.proj--crash-data .meta {
+  border-color: var(--navy);
+}
+.proj--crash-data .meta dt {
+  color: var(--red-dark);
+}
+.proj--crash-data .chapter {
+  border-color: var(--navy);
+}
+.proj--crash-data .suggest {
+  background: var(--navy);
+  border-radius: 8px;
+}
+.proj--crash-data .suggest__badge {
+  background: var(--sky);
+}
+.proj--crash-data .btn--lime {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.proj--crash-data .next-proj {
+  background: var(--red);
+  color: var(--cream);
+}
+.proj--crash-data .next-proj .workrow__arrow {
+  border-color: var(--cream);
+}
+
+/* Phones with treemaps */
+.phone {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+.phone svg {
+  width: 100%;
+  height: auto;
+}
+.phone--big svg {
+  max-width: 380px;
+}
+.phone figcaption {
+  font-size: var(--step--1);
+  color: inherit;
+  text-align: center;
+  max-width: 34ch;
+}
+.phone__body {
+  fill: var(--cream);
+  stroke: var(--navy);
+  stroke-width: 4;
+}
+.phone__notch {
+  fill: var(--navy);
+}
+.phone__screen {
+  fill: #fff;
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+.phone__empty {
+  font-family: var(--serif);
+  font-size: 16px;
+  fill: var(--ink-3);
+}
+.phone__cell rect {
+  stroke: var(--navy);
+  stroke-width: 1.5;
+  transition: x 0.4s, y 0.4s, width 0.4s, height 0.4s;
+}
+.phone__num {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 144;
+}
+.phone__lbl {
+  margin: 0;
+  font-family: var(--text);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.phone__cell--red rect {
+  fill: var(--red);
+}
+.phone__cell--red .phone__num,
+.phone__cell--red .phone__lbl,
+.phone__cell--navy .phone__num,
+.phone__cell--navy .phone__lbl {
+  fill: #fff;
+  color: #fff;
+}
+.phone__cell--navy rect {
+  fill: var(--navy);
+}
+.phone__cell--sky rect {
+  fill: var(--sky);
+}
+.phone__cell--blush rect {
+  fill: var(--blush);
+}
+.phone__cell--cream rect {
+  fill: var(--cream);
+}
+.phone__cell--sky .phone__num,
+.phone__cell--blush .phone__num,
+.phone__cell--cream .phone__num {
+  fill: var(--navy);
+}
+.phone__cell--sky .phone__lbl,
+.phone__cell--blush .phone__lbl,
+.phone__cell--cream .phone__lbl {
+  color: var(--navy);
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  max-width: 640px;
+}
+.phones figcaption {
+  color: var(--lilac);
+  font-weight: 700;
+}
+
+/* Tower */
+.proj--crash-data .recip {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+}
+.tower {
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+}
+.tower__person {
+  fill: var(--sky);
+}
+.tower__block {
+  cursor: pointer;
+  outline: none;
+}
+.tower__front {
+  fill: var(--red);
+  transition: fill 0.25s;
+}
+.tower__side {
+  fill: var(--red-dark);
+}
+.tower__top {
+  fill: #f26a5f;
+}
+.tower__block:not(.is-sel) .tower__front {
+  fill: #b9473f;
+}
+.tower__block:not(.is-sel) .tower__top {
+  fill: #c9685f;
+}
+.tower__block:not(.is-sel) .tower__side {
+  fill: #6e2420;
+}
+.tower__block:hover .tower__front {
+  fill: #cf3d31;
+}
+.tower__block:focus-visible .tower__front {
+  stroke: var(--sky);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.tower__leader {
+  fill: none;
+  stroke: var(--on-trance-2);
+  stroke-width: 1;
+}
+.tower__num {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 22px;
+  fill: var(--lilac);
+}
+.tower__name {
+  font-family: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--on-trance-2);
+}
+.tower__block.is-sel .tower__num {
+  fill: var(--sky);
+}
+.proj--crash-data .recip__score b {
+  font-family: var(--serif);
+  color: var(--sky);
+}
+.proj--crash-data .stack__seg--0 {
+  background: #46557c;
+  color: #fff;
+}
+.proj--crash-data .stack__seg--1 {
+  background: #7d8bb3;
+  color: var(--navy);
+}
+.proj--crash-data .stack__seg--2 {
+  background: var(--sky);
+  color: var(--navy);
+}
+.proj--crash-data .stack__seg--3 {
+  background: var(--red);
+  color: #fff;
+}
+.proj--crash-data .dot {
+  border-color: var(--sky);
+}
+.proj--crash-data .dot--Y {
+  background: var(--sky);
+}
+.proj--crash-data .dot--D {
+  background: linear-gradient(90deg, var(--sky) 50%, transparent 50%);
+}
+.proj--crash-data .bars__fill {
+  background: var(--red);
+}
+.proj--crash-data .pips i {
+  background: var(--sky);
+}
+@media (max-width: 760px) {
+  .proj--crash-data .recip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .phones {
+    gap: var(--space-3);
+  }
+}

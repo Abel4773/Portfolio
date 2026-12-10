@@ -1,0 +1,200 @@
+/* NHS App: soft clay on warm grey, pill labels on dotted leaders, and old-Mac
+   hypertext windows for journeys. References: a 3D clay donut; a Storyspace map. */
+
+.proj--nhs-app {
+  --clay-lime: #cdee86;
+  --clay-sage: #a9cf92;
+  --clay-teal: #86c7bd;
+  --clay-deep: #2f5d63;
+  --clay-orange: #dfa168;
+  --clay-cream: #efe4cb;
+  --clay-white: #f3f3f1;
+  --clay-moss: #6f9b8a;
+  --lilac: #d7d6d2;
+  --lilac-2: #cbcac5;
+  --lilac-3: #b9d7cf;
+  --ink: #1d2624;
+  --ink-2: #3b4542;
+  --ink-3: #5b6461;
+  --trance: #2f5d63;
+  --lime: #cdee86;
+  --on-trance-2: #c8d6d2;
+  --rule: rgba(29, 38, 36, 0.14);
+  --rule-strong: rgba(29, 38, 36, 0.3);
+  --radius: 22px;
+  background: radial-gradient(120% 70% at 50% 0%, #e4e3e0 0%, var(--lilac) 60%);
+}
+.proj--nhs-app .proj-hero {
+  background: transparent;
+  border-bottom: 0;
+}
+.proj--nhs-app .proj-hero h1 {
+  font-variation-settings: 'wdth' 100, 'opsz' 96;
+  letter-spacing: -0.035em;
+}
+.proj--nhs-app .proj-hero__lede b,
+.proj--nhs-app .callout b {
+  background: var(--clay-lime);
+  border-radius: 999px;
+  padding: 0 0.35em;
+}
+.proj--nhs-app .meta {
+  border-top: 0;
+  gap: var(--space-3);
+}
+.proj--nhs-app .meta > div {
+  background: var(--clay-white);
+  border-radius: 18px;
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 10px 24px -16px rgba(29, 38, 36, 0.5);
+}
+.proj--nhs-app .meta dt {
+  color: var(--clay-deep);
+}
+.proj--nhs-app .chapter {
+  border-top: 1px dashed var(--rule-strong);
+}
+.proj--nhs-app .suggest {
+  background: var(--clay-deep);
+  border-radius: 28px;
+}
+.proj--nhs-app .table-scroll {
+  border-radius: 20px;
+  border: 0;
+  background: var(--clay-white);
+}
+.proj--nhs-app .next-proj {
+  background: var(--clay-cream);
+}
+
+/* Clay ring */
+.clay svg {
+  max-width: 980px;
+  margin-inline: auto;
+}
+.clay__shadow {
+  fill: rgba(29, 38, 36, 0.13);
+  filter: blur(14px);
+}
+.clay__seg {
+  cursor: pointer;
+  outline: none;
+}
+.clay__seg polygon {
+  transition: points 0.4s;
+}
+.clay__top {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
+}
+.clay__seg:focus-visible .clay__top {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.clay__leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+.clay__label text {
+  font-family: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--ink);
+}
+.clay__label rect {
+  stroke: rgba(29, 38, 36, 0.12);
+}
+.clay__label.is-sel rect {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.clay__key {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+@media (max-width: 680px) {
+  .clay svg {
+    min-width: 640px;
+  }
+  .clay {
+    overflow-x: auto;
+  }
+}
+
+/* Journey windows */
+.journey svg {
+  max-width: 1000px;
+  min-width: 660px;
+}
+.journey {
+  overflow-x: auto;
+}
+.win__drop {
+  fill: rgba(29, 38, 36, 0.18);
+}
+.win__body {
+  fill: var(--clay-white);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.win__bar {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.win__stripe {
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.win__title {
+  font-family: var(--text);
+  font-weight: 800;
+  font-size: 11.5px;
+  fill: var(--ink);
+}
+.win__inner {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.win__item {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+.win__count {
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 34px;
+  fill: var(--ink);
+}
+.journey__edge {
+  fill: none;
+  stroke: var(--ink);
+  transition: stroke-width 0.4s;
+}
+.journey__head {
+  fill: var(--ink);
+}
+.journey__route.is-off {
+  opacity: 0.2;
+}
+.journey__elabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+.journey__pick .seg {
+  flex-wrap: wrap;
+}
+.clay__label text.is-dark {
+  fill: var(--clay-white);
+}
+.journey__chip {
+  fill: var(--lilac);
+  stroke: var(--ink);
+  stroke-width: 1;
+}

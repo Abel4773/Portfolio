@@ -3,13 +3,16 @@ import { ArrowLeft, ArrowRight, Hand } from './Icons.jsx';
 import { Link } from '../lib/router.jsx';
 import { PROJECTS } from '../content.jsx';
 
-export function ProjectLayout({ slug, title, lede, meta, children }) {
+// Each project page carries its own visual world: `.proj--<slug>` re-points the shared
+// tokens (ground, ink, structure, highlight, display face) in src/themes/<slug>.css.
+export function ProjectLayout({ slug, title, lede, meta, figure, children }) {
   const i = PROJECTS.findIndex((p) => p.slug === slug);
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   return (
-    <>
+    <div className={`proj proj--${slug}`}>
       <section className="proj-hero" aria-labelledby="proj-title">
-        <div className="wrap">
+        <div className={`wrap ${figure ? 'proj-hero__grid' : ''}`}>
+          <div className="proj-hero__text">
           <Link to="/#work" className="back">
             <ArrowLeft />
             All work
@@ -24,6 +27,8 @@ export function ProjectLayout({ slug, title, lede, meta, children }) {
               </div>
             ))}
           </dl>
+          </div>
+          {figure && <div className="proj-hero__figure">{figure}</div>}
         </div>
       </section>
 
@@ -41,13 +46,13 @@ export function ProjectLayout({ slug, title, lede, meta, children }) {
       </nav>
 
       <WakeUp />
-    </>
+    </div>
   );
 }
 
-export function Chapter({ title, id, children }) {
+export function Chapter({ title, id, wide = false, children }) {
   return (
-    <section className="chapter" aria-labelledby={id}>
+    <section className={`chapter ${wide ? 'chapter--wide' : ''}`} aria-labelledby={id}>
       <div className="chapter__head">
         <h2 id={id}>{title}</h2>
       </div>

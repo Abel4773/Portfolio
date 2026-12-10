@@ -509,10 +509,11 @@ textarea {
 
 .watch {
   position: absolute;
-  top: -10px;
-  left: 90%;
+  top: -40px;
+  left: 93%;
   width: 120px;
   margin-left: -60px;
+  scale: 0.75;
   transform-origin: 60px 0;
   animation: swing 2.6s ease-in-out infinite alternate;
   pointer-events: none;
@@ -530,22 +531,10 @@ textarea {
     transform: rotate(-16deg);
   }
 }
-@media (max-width: 960px) {
-  .watch {
-    left: 88%;
-    top: -150px;
-    scale: 0.6;
-    transform-origin: 60px 0;
-  }
-}
-@media (max-width: 560px) {
+/* The watch only hangs where it can swing clear of the headline. */
+@media (max-width: 1180px) {
   .watch {
     display: none;
-  }
-}
-@media (max-height: 760px) {
-  .watch {
-    scale: 0.7;
   }
 }
 
@@ -1899,4 +1888,76 @@ input[type='range']::-moz-range-thumb {
 .trance .btn--ghost-light:hover,
 .trance .chip-btn:hover {
   background: var(--ink);
+}
+
+/* ---------- Project worlds: shared hooks ---------- */
+.proj {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.proj-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+.proj-hero__figure {
+  min-width: 0;
+}
+.proj-hero__figure svg {
+  width: 100%;
+  height: auto;
+}
+.viz {
+  display: grid;
+  gap: var(--space-4);
+}
+.viz svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.viz__readout {
+  min-height: 3em;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+.viz__readout b {
+  color: var(--ink);
+}
+@media (max-width: 960px) {
+  .proj-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-hero .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.proj-hero__grid .meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chapter--wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+.chapter--wide .chapter__head h2 {
+  position: static;
+  max-width: 20ch;
+}
+.as-table summary {
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+/* Wide drawings scroll sideways on phones; their captions and controls stay put. */
+.tree > :not(svg),
+.clay > :not(svg),
+.journey > :not(svg),
+.ridges > :not(svg) {
+  position: sticky;
+  left: 0;
+  max-width: min(100%, calc(100vw - 2 * var(--gutter, 1.25rem)));
+}
+.journey__pick .seg {
+  max-width: 100%;
 }

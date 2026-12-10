@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ProjectLayout, Chapter, Suggestion, Seg } from '../../components/ProjectLayout.jsx';
+import { ClayRing, JourneyMap } from './nhs-viz.jsx';
+import '../../themes/nhs-app.css';
 
 // Team's f4 coding: number of coded segments per theme per participant (P01–P10).
 const PEOPLE = [
@@ -243,6 +245,14 @@ export default function NhsApp() {
         </p>
       </Chapter>
 
+      <Chapter title="Where people went instead" id="journeys" wide>
+        <JourneyMap />
+        <p>
+          The app was rarely the end of the road. Pick a participant to see their own detours, weighted by how often
+          they came up in their interview.
+        </p>
+      </Chapter>
+
       <Chapter title="What people said" id="themes">
         <ThemeExplorer />
         <p>
@@ -261,7 +271,10 @@ export default function NhsApp() {
         </p>
       </Chapter>
 
-      <Chapter title="Eight insights" id="insights">
+      <Chapter title="Eight insights" id="insights" wide>
+        <ClayRing />
+        <details className="as-table">
+          <summary>The eight insights as a table</summary>
         <div className="table-scroll">
           <table className="data">
             <thead>
@@ -282,6 +295,7 @@ export default function NhsApp() {
             </tbody>
           </table>
         </div>
+        </details>
       </Chapter>
 
       <Chapter title="Limits" id="limits">

@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { ProjectLayout, Chapter, Suggestion, Seg } from '../../components/ProjectLayout.jsx';
 import { Reset, Plus, Minus } from '../../components/Icons.jsx';
+import { PhoneMap, RecipientTower } from './redi-viz.jsx';
+import '@fontsource-variable/fraunces/standard.css';
+import '../../themes/crash-data.css';
 
 // Survey (n = 25; eBike company n = 8): share choosing each access level, plus average (0–99 scale).
 // Card sort (9 interviewees): Y = yes, D = it depends, N = no, '-' = not applicable.
@@ -24,26 +27,10 @@ function RecipientExplorer() {
   return (
     <Suggestion
       title="Hand over the data"
-      intro="Pick who receives it after a crash. The bar is the survey; the dots are the nine people we interviewed."
+      intro="Pick a block: who receives your data after a crash. Block height is average support from the survey; the dots are the nine people we interviewed."
     >
       <div className="recip">
-        <div className="recip__list" role="radiogroup" aria-label="Recipient">
-          {RECIPIENTS.map((x, i) => (
-            <button
-              key={x.name}
-              type="button"
-              role="radio"
-              aria-checked={i === sel}
-              className="recip__item"
-              onClick={() => setSel(i)}
-            >
-              <span>{x.name}</span>
-              <span className="recip__avg" style={{ '--w': `${x.avg}%` }}>
-                <b>{x.avg}</b>
-              </span>
-            </button>
-          ))}
-        </div>
+        <RecipientTower recipients={RECIPIENTS} sel={sel} onSel={setSel} />
         <div className="recip__detail">
           <p className="recip__score">
             <b>{r.avg}</b>
@@ -98,6 +85,8 @@ const DRIVERS = {
   DD3: { r1: [4, 1, 1, 2, 2], r2: [1, 2, 3, 2, 2] },
 };
 const BUDGET = 10;
+const TONES = ['red', 'navy', 'sky', 'blush', 'cream'];
+const toItems = (arr) => VALUES.map(([k, label], i) => ({ key: k, name: label, value: arr[i], display: arr[i], tone: TONES[i] }));
 
 function TokenBudget() {
   const [round, setRound] = useState('r1');
@@ -130,6 +119,12 @@ function TokenBudget() {
         value={round}
         onChange={setRound}
       />
+      <div className="phones" aria-live="polite">
+        <PhoneMap items={toItems(alloc)} title="You" empty="10 tokens to spend" width={200} label={`Your tokens: ${VALUES.map(([, l], i) => `${l} ${alloc[i]}`).join(', ')}`} />
+        {['DD2', 'DD3'].map((d) => (
+          <PhoneMap key={d} items={toItems(DRIVERS[d][round])} title={d} width={200} label={`${d}: ${VALUES.map(([, l], i) => `${l} ${DRIVERS[d][round][i]}`).join(', ')}`} />
+        ))}
+      </div>
       <div className="tokens">
         <div className="tokens__head" aria-hidden="true">
           <span />
@@ -189,21 +184,31 @@ function TokenBudget() {
 }
 
 const PURPOSES = [
-  ['University brain-injury researchers', 92],
-  ['Designing safer helmets, bikes or roads', 84],
-  ['My GP planning my recovery', 84],
-  ['Police investigating fault', 56],
-  ['Training an AI to help paramedics', 52],
-  ['A recovery app or chatbot', 28],
-  ['A vehicle company improving or advertising', 16],
-  ['Insurers setting prices', 12],
+  ['University brain-injury researchers', 92, 'navy'],
+  ['Designing safer helmets, bikes or roads', 84, 'navy'],
+  ['My GP planning my recovery', 84, 'cream'],
+  ['Police investigating fault', 56, 'red'],
+  ['Training an AI to help paramedics', 52, 'sky'],
+  ['A recovery app or chatbot', 28, 'cream'],
+  ['A vehicle company improving or advertising', 16, 'red'],
+  ['Insurers setting prices', 12, 'red'],
 ];
+const purposeItems = PURPOSES.map(([name, v, tone]) => ({ key: name, name, value: v, display: `${v}%`, tone }));
 
 export default function CrashData() {
   return (
     <ProjectLayout
       slug="crash-data"
       title="Who gets your crash data?"
+      figure={
+        <PhoneMap
+          big
+          width={300}
+          items={purposeItems}
+          title="What should it be used for? Share of 25 road users who agreed. Navy: public benefit. Cream: your own care. Red: enforcement and commerce."
+          label={`Treemap of uses for crash data: ${PURPOSES.map(([n, v]) => `${n} ${v}%`).join(', ')}`}
+        />
+      }
       lede={
         <>
           Road users back sharing that helps them <b>in the moment</b>, and want everything else anonymous, minimal and
@@ -229,7 +234,7 @@ export default function CrashData() {
         </p>
       </Chapter>
 
-      <Chapter title="Who should see it" id="recipients">
+      <Chapter title="Who should see it" id="recipients" wide>
         <RecipientExplorer />
         <p>
           Support falls off as the recipient gets further from immediate care. Police split people the most: the same

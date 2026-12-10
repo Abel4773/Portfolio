@@ -1,109 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ProjectLayout, Chapter, Suggestion, Seg } from '../../components/ProjectLayout.jsx';
-import data from '../../data/speechiness.json';
-
-/* ---------- Central limit theorem, on real speechiness values ---------- */
-
-const BINS = 40;
-const LO = 0;
-const HI = 0.5;
-
-function mulberry32(seed) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function histogram(values) {
-  const h = new Array(BINS).fill(0);
-  for (const v of values) {
-    const i = Math.floor(((v - LO) / (HI - LO)) * BINS);
-    if (i >= 0 && i < BINS) h[i]++;
-    else if (i >= BINS) h[BINS - 1]++;
-  }
-  return h;
-}
-
-function Hist({ counts, label, mean }) {
-  const max = Math.max(...counts);
-  const W = 560;
-  const H = 150;
-  const bw = W / BINS;
-  const mx = ((mean - LO) / (HI - LO)) * W;
-  return (
-    <svg viewBox={`0 0 ${W} ${H + 24}`} className="hist" role="img" aria-label={label}>
-      {counts.map((c, i) => (
-        <rect key={i} x={i * bw + 1} width={bw - 2} y={H - (c / max) * H} height={(c / max) * H} rx="2" />
-      ))}
-      <line x1={mx} x2={mx} y1="0" y2={H} className="hist__mean" />
-      {[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((t) => (
-        <text key={t} x={(t / HI) * W} y={H + 18} textAnchor={t === 0 ? 'start' : t === 0.5 ? 'end' : 'middle'}>
-          {t.toFixed(1)}
-        </text>
-      ))}
-    </svg>
-  );
-}
-
-function CltSim() {
-  const [n, setN] = useState(10);
-  const [seed, setSeed] = useState(1);
-  const s = data.sample;
-
-  const { means, se } = useMemo(() => {
-    const rnd = mulberry32(seed * 7919 + n);
-    const out = [];
-    for (let k = 0; k < 2000; k++) {
-      let sum = 0;
-      for (let j = 0; j < n; j++) sum += s[Math.floor(rnd() * s.length)];
-      out.push(sum / n);
-    }
-    const m = out.reduce((a, b) => a + b, 0) / out.length;
-    const sd = Math.sqrt(out.reduce((a, b) => a + (b - m) ** 2, 0) / (out.length - 1));
-    return { means: out, se: sd };
-  }, [n, seed, s]);
-
-  const raw = useMemo(() => histogram(s), [s]);
-  const theory = data.sd / Math.sqrt(n);
-
-  return (
-    <Suggestion
-      title="Make a skewed variable behave"
-      intro="Speechiness is badly skewed: most songs near zero, a long tail of spoken-word tracks. Average 2,000 random samples of size n and watch the means pull into a bell."
-    >
-      <div className="clt">
-        <figure>
-          <Hist counts={raw} mean={data.mean} label="Distribution of speechiness for 4,000 real tracks, heavily right-skewed" />
-          <figcaption className="clt__cap">4,000 real tracks (of 176,773). Skew 3.10; values above 0.5 sit in the last bar.</figcaption>
-        </figure>
-        <figure>
-          <Hist counts={histogram(means)} mean={data.mean} label={`Distribution of 2,000 sample means at n = ${n}`} />
-          <figcaption className="clt__cap">2,000 sample means, n = {n}.</figcaption>
-        </figure>
-      </div>
-      <div className="explore__controls">
-        <Seg
-          label="Sample size"
-          options={[10, 50, 200].map((v) => ({ value: v, label: `n = ${v}` }))}
-          value={n}
-          onChange={setN}
-        />
-        <button type="button" className="btn btn--ghost-light" onClick={() => setSeed((x) => x + 1)}>
-          Draw again
-        </button>
-      </div>
-      <p className="suggest__out" aria-live="polite">
-        Spread of the means: <b>{se.toFixed(4)}</b>. Theory says σ/√n = {theory.toFixed(4)}. Quadruple n and the
-        spread halves.
-      </p>
-      <p className="note">Simulated live in your browser from a random sample of the dataset. The report’s values: 0.0627, 0.0286, 0.0143.</p>
-    </Suggestion>
-  );
-}
+import { Ridges, ForkTree } from './stats-viz.jsx';
+import '../../themes/happy-songs.css';
 
 /* ---------- Significance versus effect size ---------- */
 
@@ -183,6 +81,7 @@ export default function HappySongs() {
     <ProjectLayout
       slug="happy-songs"
       title="Do happy songs win?"
+      figure={<ForkTree />}
       lede={
         <>
           Across 176,773 tracks, positive-sounding songs were more popular by <b>under one point</b>: significant, and
@@ -206,8 +105,12 @@ export default function HappySongs() {
         </p>
       </Chapter>
 
-      <Chapter title="Why averages behave" id="clt">
-        <CltSim />
+      <Chapter title="Why averages behave" id="clt" wide>
+        <p>
+          Speechiness is badly skewed: most songs sit near zero, with a long tail of spoken-word tracks. Average
+          random samples of it and the means pull into a bell that narrows as the samples grow.
+        </p>
+        <Ridges />
       </Chapter>
 
       <Chapter title="Significant is not the same as big" id="effect">

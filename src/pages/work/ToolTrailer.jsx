@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProjectLayout, Chapter, Suggestion, Seg } from '../../components/ProjectLayout.jsx';
 import { usePrefersReducedMotion } from '../../lib/usePrefersReducedMotion.js';
+import { ConceptSteps, BuildTree } from './dep-viz.jsx';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../../themes/tool-trailer.css';
 
 /* ---------------- Modes: one shell, three ways to move it ---------------- */
 
@@ -48,7 +52,7 @@ function ModeDiagram({ mode }) {
         </g>
         {/* shell: aluminium pan below the split line, PA6 shell above */}
         <path d="M150 265 L150 205 Q150 150 205 150 L425 150 Q437 150 437 162 L437 255 Q437 265 427 265 Z" fill="var(--lilac-3)" />
-        <path d="M150 265 L150 222 L437 222 L437 255 Q437 265 427 265 Z" fill="#9aa0b8" />
+        <path d="M150 265 L150 222 L437 222 L437 255 Q437 265 427 265 Z" fill="#a7a7a1" />
         <line x1="150" y1="222" x2="437" y2="222" stroke="var(--ink)" strokeWidth="2" />
         <rect x="250" y="168" width="150" height="10" rx="4" fill="var(--ink)" opacity="0.35" />
         <rect x="250" y="186" width="150" height="10" rx="4" fill="var(--ink)" opacity="0.35" />
@@ -224,6 +228,7 @@ export default function ToolTrailer() {
     <ProjectLayout
       slug="tool-trailer"
       title="Technician Tool Trailer"
+      figure={<ConceptSteps />}
       lede={
         <>
           One tool case that a campus technician <b>tows</b> by bike, <b>rolls</b> up stairs and <b>wears</b> through
@@ -296,8 +301,11 @@ export default function ToolTrailer() {
         </div>
       </Chapter>
 
-      <Chapter title="Four prints, each fixing the last" id="prototype">
-        <div className="table-scroll">
+      <Chapter title="Four prints, each fixing the last" id="prototype" wide>
+        <BuildTree />
+        <details className="as-table">
+          <summary>The four prints as a table</summary>
+          <div className="table-scroll">
           <table className="data">
             <caption>Full-scale mechanism prints, Bambu X1C, PLA, 0.2 mm layers</caption>
             <thead>
@@ -318,6 +326,7 @@ export default function ToolTrailer() {
             </tbody>
           </table>
         </div>
+        </details>
       </Chapter>
 
       <Chapter title="Tests, planned before testing" id="tests">

@@ -1,0 +1,198 @@
+/* Tool Trailer: an engineering drawing. Black ink on grey drafting paper, no colour.
+   References: a chess move tree drawn by hand; black-and-white stepped extrusions. */
+
+.proj--tool-trailer {
+  --lilac: #e6e6e2;
+  --lilac-2: #d9d9d4;
+  --lilac-3: #c4c4be;
+  --ink: #111111;
+  --ink-2: #33332f;
+  --ink-3: #5a5a55;
+  --trance: #111111;
+  --lime: #fbfbf8;
+  --on-trance-2: #c9c9c4;
+  --rule: rgba(17, 17, 17, 0.16);
+  --rule-strong: rgba(17, 17, 17, 0.4);
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius: 2px;
+  background: var(--lilac);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+.proj--tool-trailer .proj-hero {
+  background: transparent;
+}
+.proj--tool-trailer .proj-hero h1 {
+  font-variation-settings: 'wdth' 75, 'opsz' 96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+.proj--tool-trailer .proj-hero__lede b,
+.proj--tool-trailer .callout b {
+  background: var(--ink);
+  color: var(--lime);
+  padding: 0 0.15em;
+}
+.proj--tool-trailer .meta,
+.proj--tool-trailer .chapter {
+  border-color: var(--ink);
+}
+.proj--tool-trailer .meta dt,
+.proj--tool-trailer .data thead th,
+.proj--tool-trailer figcaption,
+.proj--tool-trailer .note {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.proj--tool-trailer .meta dt {
+  color: var(--ink);
+}
+.proj--tool-trailer .suggest {
+  border-radius: 4px;
+  box-shadow: 10px 10px 0 -2px var(--lilac), 10px 10px 0 0 var(--ink);
+}
+.proj--tool-trailer .suggest__badge {
+  background: var(--lime);
+}
+.proj--tool-trailer .table-scroll {
+  border-radius: 2px;
+  border: 1.5px solid var(--ink);
+  background: #f4f4f1;
+}
+.proj--tool-trailer .pill--pass {
+  background: var(--ink);
+  color: var(--lime);
+}
+.proj--tool-trailer .photo,
+.proj--tool-trailer .photo img {
+  border-radius: 2px;
+}
+.proj--tool-trailer .next-proj {
+  background: var(--ink);
+  color: var(--lime);
+}
+.proj--tool-trailer .next-proj .workrow__arrow {
+  border-color: var(--lime);
+}
+.proj--tool-trailer .next-proj a:hover .workrow__arrow {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Stepped extrusions (concept scores) */
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.steps svg {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+}
+.steps__bar {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.steps__face {
+  fill: #fbfbf8;
+}
+.steps__shade {
+  fill: var(--ink);
+}
+.steps__rule {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.steps__big {
+  font-family: var(--display);
+  font-weight: 750;
+  font-size: 26px;
+  fill: var(--ink);
+}
+.steps__small {
+  font-family: var(--mono);
+  font-size: 13px;
+  fill: var(--ink-2);
+}
+
+/* Move tree */
+.tree svg {
+  min-width: 720px;
+}
+.tree {
+  overflow-x: auto;
+}
+.tree__hatch {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tree__edge {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  transition: stroke-width 0.25s;
+}
+.is-lit > .tree__edge {
+  stroke-width: 3;
+}
+.tree__elabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+.tree__label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.tree__node circle:not(.tree__hit) {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--ink);
+}
+.tree__node--cut circle:not(.tree__hit) {
+  fill: #fbfbf8;
+}
+.tree__node rect {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  fill: var(--ink);
+}
+.tree__node--fail rect {
+  fill: #fbfbf8;
+}
+.tree__node--part rect {
+  fill: url(#hatch);
+}
+.tree__hit {
+  fill: transparent;
+  stroke: none;
+}
+.tree__node[tabindex] {
+  cursor: pointer;
+  outline: none;
+}
+.tree__node.is-sel circle:not(.tree__hit),
+.tree__node.is-sel rect {
+  stroke-width: 4;
+}
+.tree__node:focus-visible .tree__hit {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.tree__key {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.steps__note {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
