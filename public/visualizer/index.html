@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/visualizer/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Audio Visualizer</title>
+    <script type="module" crossorigin src="/visualizer/assets/index-56ac720c.js"></script>
+    <link rel="stylesheet" href="/visualizer/assets/index-fb2d7a37.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Spotify Web Playback SDK. The SDK calls window.onSpotifyWebPlaybackSDKReady as soon as it
+         loads, which can be before React mounts, so define a placeholder first. useSpotifyPlayer
+         replaces it, or starts straight away if window.Spotify already exists. -->
+    <script>
+      window.onSpotifyWebPlaybackSDKReady = function () {};
+    </script>
+    <script src="https://sdk.scdn.co/spotify-player.js"></script>
+    
+    <!-- Butterchurn CDN -->
+    <script src="https://unpkg.com/butterchurn@2.4.7/lib/butterchurn.min.js"></script>
+    <script src="https://unpkg.com/butterchurn-presets@2.4.7/lib/butterchurnPresets.min.js"></script>
+    
+    
+  </body>
+</html>

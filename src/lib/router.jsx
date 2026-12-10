@@ -44,10 +44,10 @@ export function RouterProvider({ children }) {
 
 export const useRouter = () => useContext(RouterContext);
 
-// Internal links: same-origin paths handled by the router; /terminal is a separate app, so it loads normally.
+// Internal links: same-origin paths handled by the router; /terminal and /visualizer are separate apps, so they load normally.
 export function Link({ to, children, onClick, ...rest }) {
   const { navigate } = useRouter();
-  const external = to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('/terminal') || /\.\w+$/.test(to);
+  const external = to.startsWith('http') || to.startsWith('mailto:') || to.startsWith('/terminal') || to.startsWith('/visualizer') || /\.\w+$/.test(to);
   const handle = (e) => {
     onClick?.(e);
     if (e.defaultPrevented || external) return;

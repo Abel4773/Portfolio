@@ -77,10 +77,11 @@ export const PROJECTS = [
 export const ARCHIVE = [
   {
     title: 'Spotify Particle Visualizer',
-    status: 'Testing',
+    status: 'Live',
     year: '2025',
-    text: 'Audio-reactive particles driven by live playback. Version 1 was a custom WebGL engine; version 2 moved to Butterchurn so it runs on ordinary laptops.',
+    text: 'Audio-reactive visuals driven by whatever you play. Version 1 was a custom WebGL engine; version 2 moved to Butterchurn so it runs on ordinary laptops. Try it with your microphone, no account needed.',
     links: [
+      { label: 'Open the visualiser', href: '/visualizer/' },
       { label: 'Source on GitHub', href: 'https://github.com/Abel4773/Spotify-visualizer' },
       { label: 'Case study', href: '/terminal/' },
     ],
