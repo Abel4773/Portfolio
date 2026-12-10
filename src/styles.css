@@ -806,6 +806,188 @@ textarea {
   font-size: var(--step--1);
 }
 
+/* Skill faces: radar charts drawn with a stretched portrait */
+.toolkit__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: var(--space-7);
+  align-items: end;
+  margin-bottom: var(--space-6);
+}
+.toolkit__head p {
+  max-width: 52ch;
+  color: var(--ink-2);
+}
+.faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.face {
+  margin: 0;
+  background: #fff;
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  padding: var(--space-4) var(--space-3) var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+.face__stage {
+  position: relative;
+  aspect-ratio: 1;
+  margin: var(--space-3) 17% var(--space-2);
+}
+.face__canvas,
+.face__chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.face__chart {
+  pointer-events: none;
+}
+.face__ring {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 1;
+  stroke-dasharray: 1.5 3;
+}
+.face__spoke {
+  stroke: #1a1a1a;
+  stroke-opacity: 0.28;
+  stroke-width: 0.8;
+}
+.face__spoke.is-sel {
+  stroke-opacity: 1;
+  stroke-width: 1.4;
+}
+.face__canvas {
+  z-index: 1;
+}
+.face__chart {
+  z-index: 0;
+}
+.face__labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.face__label {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 5.5rem;
+  transform: translate(-50%, -50%);
+}
+.face__label.is-r {
+  transform: translate(0, -50%);
+}
+.face__label.is-l {
+  transform: translate(-100%, -50%);
+  text-align: right;
+}
+.face__label.is-top {
+  transform: translate(-50%, -100%);
+  text-align: center;
+}
+.face__label.is-bot {
+  transform: translate(-50%, 0);
+  text-align: center;
+}
+.face__label button {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  padding: 4px 2px;
+  display: block;
+}
+.face__label button:hover,
+.face__label button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.face__label button:focus-visible {
+  outline: 2px solid var(--trance);
+  outline-offset: 2px;
+}
+.face__cap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  font-size: var(--step--1);
+}
+.face__cap b {
+  display: block;
+  font-weight: 800;
+}
+.face__no {
+  font-family: var(--mono, ui-monospace, monospace);
+  color: var(--ink-3);
+}
+.face__read {
+  display: block;
+  min-height: 2.6em;
+  color: var(--ink-2);
+}
+.face__next {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: background-color 150ms ease-out;
+}
+.face__next span {
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+@media (hover: hover) {
+  .face__next:hover {
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
+  }
+}
+.face__next:active {
+  transform: scale(0.97);
+}
+.face__next:focus-visible {
+  outline: 2px solid var(--trance);
+  outline-offset: 2px;
+}
+.toolkit__list {
+  margin-top: var(--space-5);
+}
+.toolkit__list .toolkit__cols {
+  margin-top: var(--space-4);
+}
+@media (max-width: 1100px) {
+  .faces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .toolkit__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .faces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .face__stage {
+    margin-inline: 19%;
+  }
+}
+
 /* ---------- Wake-up call (contact) ---------- */
 
 .wake {

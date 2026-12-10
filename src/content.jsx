@@ -138,3 +138,51 @@ export const TOOLKIT = [
     ],
   },
 ];
+
+/* Skills drawn as faces (Home > What I work with). Each spoke is a skill; v (0.3 to 1.1)
+   is how far the face is pulled along it: how much of my work leans on that skill.
+   faces: photos for that chart (square 800px crops centred on the nose, in public/faces);
+   the button under each chart steps through them. */
+const face = (n) => ({ src: `/faces/face-${n}.jpg`, cx: 400, cy: 400, r: 380 });
+
+export const SKILL_FACES = [
+  {
+    h: 'Research',
+    note: 'How I find out what is actually going on.',
+    faces: [face(1), face(4), face(7)],
+    skills: [
+      { k: 'Interviews', v: 0.95, d: 'Interviews: the start of every project.' },
+      { k: 'Usability testing', v: 0.85, d: 'Usability testing: watching people use the thing.' },
+      { k: 'Card sorts', v: 0.55, d: 'Card sorts: for structure and naming.' },
+      { k: 'Stakeholder analysis', v: 0.7, d: 'Stakeholder and value analysis: who wins, who pays.' },
+      { k: 'Thematic analysis', v: 0.85, d: 'Thematic analysis, in f4analyse and FigJam.' },
+      { k: 'Test planning', v: 0.5, d: 'Planned physical testing for hardware prototypes.' },
+    ],
+  },
+  {
+    h: 'Design and making',
+    note: 'Screens and objects.',
+    faces: [face(2), face(5), face(8)],
+    skills: [
+      { k: 'Figma', v: 0.95, d: 'Figma: interfaces and flows.' },
+      { k: 'Prototyping', v: 0.85, d: 'Prototyping, on screen and in plastic.' },
+      { k: 'Design systems', v: 0.65, d: 'Design systems: tokens, components, documentation.' },
+      { k: 'Parametric CAD', v: 0.75, d: 'Parametric CAD in Fusion.' },
+      { k: 'BS 8888 drawings', v: 0.5, d: 'Technical drawings to BS 8888.' },
+      { k: 'FDM printing', v: 0.8, d: 'FDM prototyping on a Bambu X1C.' },
+    ],
+  },
+  {
+    h: 'Code and data',
+    note: 'Building it, measuring it, keeping it safe.',
+    faces: [face(3), face(6)],
+    skills: [
+      { k: 'React / Vite', v: 1.0, d: 'React and Vite: this site, and the visualiser.' },
+      { k: 'Three.js / WebGL', v: 0.7, d: 'Three.js and WebGL: real-time graphics.' },
+      { k: 'D3', v: 0.6, d: 'D3: data visualisation.' },
+      { k: 'Python stats', v: 0.8, d: 'Python: pandas, SciPy, statsmodels.' },
+      { k: 'Sentinel / KQL', v: 0.65, d: 'Microsoft Sentinel and KQL: security monitoring.' },
+      { k: 'PowerShell / Wireshark', v: 0.55, d: 'PowerShell and Wireshark: systems and networks.' },
+    ],
+  },
+];
