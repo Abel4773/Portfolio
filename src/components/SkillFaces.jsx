@@ -69,8 +69,7 @@ function FaceChart({ group, index }) {
   const canvas = useRef(null);
   const img = useRef(null);
   const [sel, setSel] = useState(null);
-  const [fi, setFi] = useState(0);
-  const face = group.faces[fi];
+  const { face } = group;
   const n = group.skills.length;
   const values = group.skills.map((s) => s.v);
 
@@ -98,9 +97,6 @@ function FaceChart({ group, index }) {
       img.current = im;
       size();
     };
-    // warm the next photo so stepping through is instant
-    const next = group.faces[(fi + 1) % group.faces.length];
-    if (next !== face) new Image().src = next.src;
     const ro = new ResizeObserver(size);
     ro.observe(cv);
     return () => {
@@ -163,11 +159,6 @@ function FaceChart({ group, index }) {
             {current ? current.d : group.note}
           </span>
         </span>
-        {group.faces.length > 1 && (
-          <button type="button" className="face__next" onClick={() => setFi((fi + 1) % group.faces.length)}>
-            Another face <span aria-hidden="true">{fi + 1}/{group.faces.length}</span>
-          </button>
-        )}
       </figcaption>
     </figure>
   );

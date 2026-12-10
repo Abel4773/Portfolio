@@ -141,17 +141,7 @@ export const TOOLKIT = [
 
 /* Skills drawn as faces (Home > What I work with). Each spoke is a skill; v (0.3 to 1.1)
    is how far the face is pulled along it: how much of my work leans on that skill.
-   Photos are square 800px crops centred on the nose, in public/faces. Each chart starts on
-   its own photo; "Another face" steps through all of them. */
-const FACE_COUNT = 8;
-const facesFrom = (start) =>
-  Array.from({ length: FACE_COUNT }, (_, i) => ({
-    src: `/faces/face-${((start - 1 + i) % FACE_COUNT) + 1}.jpg`,
-    cx: 400,
-    cy: 400,
-    r: 380,
-  }));
-
+   Photos are square 800px crops centred on the nose, in public/faces; chart n uses face-n.jpg. */
 const GROUPS = [
   {
     h: 'Research',
@@ -252,6 +242,6 @@ const GROUPS = [
 
 export const SKILL_FACES = GROUPS.map((g, i) => ({
   ...g,
-  faces: facesFrom(i + 1),
+  face: { src: `/faces/face-${i + 1}.jpg`, cx: 400, cy: 400, r: 380 },
   skills: g.skills.map(([k, v, d]) => ({ k, v, d })),
 }));
