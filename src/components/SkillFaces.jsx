@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 /* A radar chart drawn with a face. Each spoke is a skill; the photo is cut into
    wedges around the face centre and each wedge is stretched so its tip lands on
-   that skill's value. Hover or focus a card and the face relaxes back to itself. */
+   that skill's value. */
 
 const S = 400; // viewBox size
 const C = S / 2;
@@ -36,13 +36,13 @@ function grow(t, px) {
   });
 }
 
-function draw(ctx, img, face, values, t, scale) {
+function draw(ctx, img, face, values, scale) {
   const n = values.length;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, S, S);
   const src = (i) => [face.cx + face.r * Math.cos(angle(i, n)), face.cy + face.r * Math.sin(angle(i, n))];
   const dst = (i) => {
-    const v = values[i] + (1 - values[i]) * t;
+    const v = values[i];
     return [C + R * v * Math.cos(angle(i, n)), C + R * v * Math.sin(angle(i, n))];
   };
   for (let i = 0; i < n; i++) {
@@ -68,20 +68,16 @@ function draw(ctx, img, face, values, t, scale) {
 function FaceChart({ group, index }) {
   const canvas = useRef(null);
   const img = useRef(null);
-  const tRef = useRef(0);
-  const raf = useRef(0);
-  const [relaxed, setRelaxed] = useState(false);
   const [sel, setSel] = useState(null);
   const [fi, setFi] = useState(0);
   const face = group.faces[fi];
   const n = group.skills.length;
   const values = group.skills.map((s) => s.v);
 
-  const paint = (t) => {
+  const paint = () => {
     const cv = canvas.current;
     if (!cv || !img.current) return;
-    const scale = cv.width / S;
-    draw(cv.getContext('2d'), img.current, face, values, t, scale);
+    draw(cv.getContext('2d'), img.current, face, values, cv.width / S);
   };
 
   useEffect(() => {
@@ -91,7 +87,7 @@ function FaceChart({ group, index }) {
       const w = cv.getBoundingClientRect().width || S;
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(w * dpr);
-      paint(tRef.current);
+      paint();
     };
     let live = true;
     const im = new Image();
@@ -110,45 +106,14 @@ function FaceChart({ group, index }) {
     return () => {
       live = false;
       ro.disconnect();
-      cancelAnimationFrame(raf.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [face.src]);
 
-  useEffect(() => {
-    const target = relaxed ? 1 : 0;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cancelAnimationFrame(raf.current);
-    if (reduce) {
-      tRef.current = target;
-      paint(target);
-      return;
-    }
-    const from = tRef.current;
-    const start = performance.now();
-    const dur = 520;
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const e = 1 - Math.pow(1 - p, 3);
-      tRef.current = from + (target - from) * e;
-      paint(tRef.current);
-      if (p < 1) raf.current = requestAnimationFrame(step);
-    };
-    raf.current = requestAnimationFrame(step);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [relaxed]);
-
   const current = sel === null ? null : group.skills[sel];
 
   return (
-    <figure
-      className="face"
-      onMouseEnter={() => setRelaxed(true)}
-      onMouseLeave={() => {
-        setRelaxed(false);
-        setSel(null);
-      }}
-    >
+    <figure className="face" onMouseLeave={() => setSel(null)}>
       <div className="face__stage">
         <canvas ref={canvas} className="face__canvas" aria-hidden="true" />
         <svg viewBox={`0 0 ${S} ${S}`} className="face__chart" aria-hidden="true">
@@ -179,11 +144,7 @@ function FaceChart({ group, index }) {
                 <button
                   type="button"
                   aria-pressed={sel === i}
-                  onFocus={() => {
-                    setSel(i);
-                    setRelaxed(true);
-                  }}
-                  onBlur={() => setRelaxed(false)}
+                  onFocus={() => setSel(i)}
                   onMouseEnter={() => setSel(i)}
                   onClick={() => setSel(i)}
                 >

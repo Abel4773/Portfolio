@@ -141,48 +141,117 @@ export const TOOLKIT = [
 
 /* Skills drawn as faces (Home > What I work with). Each spoke is a skill; v (0.3 to 1.1)
    is how far the face is pulled along it: how much of my work leans on that skill.
-   faces: photos for that chart (square 800px crops centred on the nose, in public/faces);
-   the button under each chart steps through them. */
-const face = (n) => ({ src: `/faces/face-${n}.jpg`, cx: 400, cy: 400, r: 380 });
+   Photos are square 800px crops centred on the nose, in public/faces. Each chart starts on
+   its own photo; "Another face" steps through all of them. */
+const FACE_COUNT = 8;
+const facesFrom = (start) =>
+  Array.from({ length: FACE_COUNT }, (_, i) => ({
+    src: `/faces/face-${((start - 1 + i) % FACE_COUNT) + 1}.jpg`,
+    cx: 400,
+    cy: 400,
+    r: 380,
+  }));
 
-export const SKILL_FACES = [
+const GROUPS = [
   {
     h: 'Research',
     note: 'How I find out what is actually going on.',
-    faces: [face(1), face(4), face(7)],
     skills: [
-      { k: 'Interviews', v: 0.95, d: 'Interviews: the start of every project.' },
-      { k: 'Usability testing', v: 0.85, d: 'Usability testing: watching people use the thing.' },
-      { k: 'Card sorts', v: 0.55, d: 'Card sorts: for structure and naming.' },
-      { k: 'Stakeholder analysis', v: 0.7, d: 'Stakeholder and value analysis: who wins, who pays.' },
-      { k: 'Thematic analysis', v: 0.85, d: 'Thematic analysis, in f4analyse and FigJam.' },
-      { k: 'Test planning', v: 0.5, d: 'Planned physical testing for hardware prototypes.' },
+      ['Interviews', 0.95, 'Interviews: the start of every project.'],
+      ['Usability testing', 0.85, 'Usability testing: watching people use the thing.'],
+      ['Card sorts', 0.55, 'Card sorts: for structure and naming.'],
+      ['Stakeholder analysis', 0.7, 'Stakeholder analysis: who is affected, who decides.'],
+      ['Value analysis', 0.6, 'Value analysis: who wins, who pays.'],
+      ['Thematic analysis', 0.85, 'Thematic analysis, in f4analyse and FigJam.'],
     ],
   },
   {
-    h: 'Design and making',
-    note: 'Screens and objects.',
-    faces: [face(2), face(5), face(8)],
+    h: 'Interface design',
+    note: 'Screens, from sketch to system.',
     skills: [
-      { k: 'Figma', v: 0.95, d: 'Figma: interfaces and flows.' },
-      { k: 'Prototyping', v: 0.85, d: 'Prototyping, on screen and in plastic.' },
-      { k: 'Design systems', v: 0.65, d: 'Design systems: tokens, components, documentation.' },
-      { k: 'Parametric CAD', v: 0.75, d: 'Parametric CAD in Fusion.' },
-      { k: 'BS 8888 drawings', v: 0.5, d: 'Technical drawings to BS 8888.' },
-      { k: 'FDM printing', v: 0.8, d: 'FDM prototyping on a Bambu X1C.' },
+      ['Figma', 0.95, 'Figma: interfaces, flows and prototypes.'],
+      ['Wireframing', 0.8, 'Wireframing: structure before style.'],
+      ['Design systems', 0.65, 'Design systems: tokens, components, documentation.'],
+      ['Illustrator', 0.55, 'Adobe Illustrator.'],
+      ['Photoshop', 0.6, 'Adobe Photoshop.'],
+      ['Adobe XD', 0.45, 'Adobe XD.'],
     ],
   },
   {
-    h: 'Code and data',
-    note: 'Building it, measuring it, keeping it safe.',
-    faces: [face(3), face(6)],
+    h: 'Making',
+    note: 'Objects you can hold, measure and break.',
     skills: [
-      { k: 'React / Vite', v: 1.0, d: 'React and Vite: this site, and the visualiser.' },
-      { k: 'Three.js / WebGL', v: 0.7, d: 'Three.js and WebGL: real-time graphics.' },
-      { k: 'D3', v: 0.6, d: 'D3: data visualisation.' },
-      { k: 'Python stats', v: 0.8, d: 'Python: pandas, SciPy, statsmodels.' },
-      { k: 'Sentinel / KQL', v: 0.65, d: 'Microsoft Sentinel and KQL: security monitoring.' },
-      { k: 'PowerShell / Wireshark', v: 0.55, d: 'PowerShell and Wireshark: systems and networks.' },
+      ['Parametric CAD', 0.8, 'Parametric CAD in Fusion.'],
+      ['BS 8888 drawings', 0.55, 'Technical drawings to BS 8888.'],
+      ['FDM printing', 0.85, 'FDM prototyping on a Bambu X1C.'],
+      ['Physical prototyping', 0.75, 'Physical prototypes: print, fit, fix, reprint.'],
+      ['Test planning', 0.5, 'Planned physical testing for hardware prototypes.'],
+    ],
+  },
+  {
+    h: 'Front end and creative code',
+    note: 'Interfaces that move.',
+    skills: [
+      ['React', 1.0, 'React: this site, and the visualiser.'],
+      ['Vite', 0.85, 'Vite: builds, multi-page sites, subpath deploys.'],
+      ['Three.js', 0.7, 'Three.js: real-time 3D in the browser.'],
+      ['WebGL / GLSL', 0.6, 'WebGL and GLSL shaders.'],
+      ['Web Audio', 0.65, 'Web Audio API: live frequency analysis.'],
+      ['Tailwind', 0.6, 'Tailwind CSS.'],
+    ],
+  },
+  {
+    h: 'Data and visualisation',
+    note: 'Numbers, tested and then drawn.',
+    skills: [
+      ['pandas', 0.85, 'pandas: cleaning and shaping data.'],
+      ['SciPy', 0.7, 'SciPy: statistical tests.'],
+      ['statsmodels', 0.65, 'statsmodels: regression and models.'],
+      ['D3', 0.7, 'D3: custom data visualisation.'],
+      ['Plotly', 0.55, 'Plotly: interactive charts.'],
+      ['Chart.js', 0.5, 'Chart.js: quick dashboards.'],
+    ],
+  },
+  {
+    h: 'Back end and tooling',
+    note: 'The plumbing behind it.',
+    skills: [
+      ['Python', 0.85, 'Python: analysis, scripts and small services.'],
+      ['Node.js', 0.7, 'Node.js.'],
+      ['Flask', 0.5, 'Flask: lightweight Python web apps.'],
+      ['REST APIs', 0.75, 'REST APIs: Spotify, Last.fm, OpenWeather and more.'],
+      ['Git / GitHub', 0.9, 'Git and GitHub, for everything.'],
+      ['PowerShell', 0.65, 'PowerShell: automation on Windows.'],
+    ],
+  },
+  {
+    h: 'Security and forensics',
+    note: 'Looking for the failure first.',
+    skills: [
+      ['Microsoft Sentinel', 0.75, 'Microsoft Sentinel: SIEM detections and workbooks.'],
+      ['KQL', 0.75, 'KQL: querying logs at scale.'],
+      ['Azure Monitor', 0.6, 'Azure Monitor: cloud telemetry.'],
+      ['Wireshark', 0.65, 'Wireshark: reading the network.'],
+      ['Autopsy', 0.6, 'Autopsy: disk forensics.'],
+      ['Nessus', 0.5, 'Nessus: vulnerability scanning.'],
+    ],
+  },
+  {
+    h: 'Standards I work to',
+    note: 'The rulebooks behind the work.',
+    skills: [
+      ['WCAG 2.2 AA', 0.85, 'WCAG 2.2 AA: accessible by default.'],
+      ['ISO 9241‑210', 0.7, 'ISO 9241-210: human-centred design.'],
+      ['NIST SP 800‑86', 0.65, 'NIST SP 800-86: forensics in incident response.'],
+      ['ISO/IEC 27037', 0.55, 'ISO/IEC 27037: collecting and preserving evidence.'],
+      ['MITRE ATT&CK', 0.7, 'MITRE ATT&CK: mapping detections to techniques.'],
+      ['Core Web Vitals', 0.6, 'Core Web Vitals: fast pages.'],
     ],
   },
 ];
+
+export const SKILL_FACES = GROUPS.map((g, i) => ({
+  ...g,
+  faces: facesFrom(i + 1),
+  skills: g.skills.map(([k, v, d]) => ({ k, v, d })),
+}));

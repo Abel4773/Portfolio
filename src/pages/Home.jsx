@@ -3,7 +3,7 @@ import SkillFaces from '../components/SkillFaces.jsx';
 import WakeUp from '../components/WakeUp.jsx';
 import { ArrowRight } from '../components/Icons.jsx';
 import { Link } from '../lib/router.jsx';
-import { PROJECTS, ARCHIVE, FACTS, TOOLKIT, SKILL_FACES } from '../content.jsx';
+import { PROJECTS, ARCHIVE, FACTS, SKILL_FACES } from '../content.jsx';
 
 export default function Home() {
   return (
@@ -91,20 +91,20 @@ export default function Home() {
         <div className="toolkit__head">
           <h2 id="toolkit-title">What I work with</h2>
           <p>
-            Each skill pulls on the face. The further it stretches, the more of my work leans on it. Hover a face, or
-            tab to a skill, and it relaxes.
+            Each skill pulls on the face. The further it stretches, the more of my work leans on it. Point at a skill to
+            read more.
           </p>
         </div>
         <SkillFaces groups={SKILL_FACES} />
         <details className="as-table toolkit__list">
           <summary>Show as a list</summary>
           <div className="toolkit__cols">
-            {TOOLKIT.map((t) => (
-              <div key={t.h}>
-                <h3>{t.h}</h3>
+            {SKILL_FACES.map((g) => (
+              <div key={g.h}>
+                <h3>{g.h}</h3>
                 <ul>
-                  {t.items.map((i) => (
-                    <li key={i}>{i}</li>
+                  {g.skills.map((s) => (
+                    <li key={s.k}>{s.d}</li>
                   ))}
                 </ul>
               </div>
