@@ -97,8 +97,7 @@ export default function SpotifyViz() {
         <section className="sv-sec" id="why" aria-labelledby="why-h">
           <h2 id="why-h">Why can’t I sign in?</h2>
           <p className="sv-lead">
-            Spotify’s rules decide who can log in to an app like this one, not the app. Answer two questions and follow
-            the arrows.
+            Spotify’s rules decide who can log in to an app like this one, not the app.
           </p>
           <SignInFlow />
         </section>
@@ -106,7 +105,7 @@ export default function SpotifyViz() {
         <section className="sv-sec" id="story" aria-labelledby="story-h">
           <h2 id="story-h">How it got here</h2>
           <p className="sv-lead">
-            Three versions, each pushed by a limit: first the GPU, then Spotify. Point at a window to read it.
+            Three versions, each pushed by a limit: first the GPU, then Spotify.
           </p>
           <HyperMap />
         </section>
@@ -115,7 +114,7 @@ export default function SpotifyViz() {
           <h2 id="tech-h">Under the hood</h2>
           <p className="sv-lead">
             No server. Everything from the microphone to the pixels happens in your browser, about sixty times a
-            second. Point at a box to see what it does.
+            second.
           </p>
           <SignalPath />
           <div className="sv-split">

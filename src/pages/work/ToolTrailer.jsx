@@ -137,7 +137,7 @@ function LockDemo() {
   return (
     <Suggestion
       title="Find the ride hole"
-      intro="Swing the wheel arm down, or release the spring. CAD put the ride hole at 90°; the real linkage stops at about 77°. Compare the v3 and v4 brackets."
+      intro="CAD put the ride hole at 90°; the real linkage stops at about 77°."
     >
       <div className="lock">
         <svg viewBox="0 0 320 320" className="lock__svg" role="img" aria-label={`Bracket disc, ${ver} hole at ${hole} degrees, arm at ${Math.round(angle)} degrees`}>

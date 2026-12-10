@@ -23,7 +23,7 @@ function SigSlider() {
   return (
     <Suggestion
       title="Same effect, different verdict"
-      intro="Keep the tiny real effect (d = 0.043) and change only how many songs you have. Watch the p-value cross the line while the effect stays exactly as small."
+      intro="Keep the tiny real effect (d = 0.043) and change only how many songs you have."
     >
       <div className="range">
         <label htmlFor="ntracks">

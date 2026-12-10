@@ -91,8 +91,7 @@ export default function Home() {
         <div className="toolkit__head">
           <h2 id="toolkit-title">What I work with</h2>
           <p>
-            Each skill pulls on the face. The further it stretches, the more of my work leans on it. Point at a skill to
-            read more.
+            Point at a skill to read more.
           </p>
         </div>
         <SkillFaces groups={SKILL_FACES} />
