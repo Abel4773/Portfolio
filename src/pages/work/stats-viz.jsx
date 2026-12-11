@@ -131,7 +131,7 @@ const F = {
   dup: { x: 24, y: 330, label: 'keep duplicates', kind: 'drop', parent: 'raw', info: 'Not taken: keeping tracks listed under several genres would count the same song many times.' },
   clean: { x: 150, y: 200, label: '176,773 tracks', kind: 'step', parent: 'raw', info: 'Duplicates removed: 176,773 unique tracks, the population for every test that follows.' },
   t1: { x: 300, y: 60, label: 'key → valence', kind: 'test', parent: 'clean', info: 'Test 1: do major-key songs sound happier than minor-key ones? t = 1.22, p = 0.111.' },
-  t1r: { x: 470, y: 60, label: 'p = 0.111', kind: 'null', parent: 't1', info: 'Not significant. Key alone does not separate happy-sounding songs from sad ones.' },
+  t1r: { x: 470, y: 60, label: 'p = 0.111', kind: 'null', parent: 't1', info: 'Not significant. Key alone doesn’t separate happy-sounding songs from sad ones.' },
   t2: { x: 300, y: 200, label: 'mood → popularity', kind: 'test', parent: 'clean', info: 'Test 2: are positive songs more popular? 36.84 against 36.09. t = 8.86, p < 0.001.' },
   t2a: { x: 470, y: 160, label: 'd = 0.043', kind: 'find', parent: 't2', info: 'Significant, and negligible: the effect size is d = 0.043, under one popularity point.' },
   t2b: { x: 470, y: 240, label: 'd = 0.093', kind: 'find', parent: 't2', info: 'Dropping zero-popularity tracks doubles the effect to d = 0.093. Still negligible.' },

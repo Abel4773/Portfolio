@@ -9,9 +9,9 @@ export const INSIGHTS = [
   { short: 'Care split across apps', text: 'Care is split across apps and portals, so the NHS App can’t be the one place to check', q: 15, p: 7, c: 'var(--clay-deep)' },
   { short: 'Records unexplained', text: 'Records appear without explanation, and alarm or mislead', q: 15, p: 5, c: 'var(--clay-white)' },
   { short: 'Features undiscovered', text: 'Most features go undiscovered because nobody shows people how to use the app', q: 14, p: 7, c: 'var(--clay-cream)' },
-  { short: 'Login friction', text: 'Login friction is accepted as the price of security, but it deters regular use', q: 13, p: 7, c: 'var(--clay-orange)' },
+  { short: 'Login friction', text: 'People accept login friction as the price of security, but it puts them off regular use', q: 13, p: 7, c: 'var(--clay-orange)' },
   { short: 'Wary of machine advice', text: 'People are mixed about their data but wary of machine advice: trust sits with people', q: 13, p: 6, c: 'var(--clay-teal)' },
-  { short: 'Receive, not act', text: 'The app is used to receive, not to act, because talking to a person feels more certain', q: 12, p: 6, c: 'var(--clay-moss)' },
+  { short: 'Receive only', text: 'People use the app to receive things and turn to a person to act on them, because a person feels more certain', q: 12, p: 6, c: 'var(--clay-moss)' },
 ];
 
 const CX = 430;

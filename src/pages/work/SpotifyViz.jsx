@@ -45,8 +45,7 @@ export default function SpotifyViz() {
             <div className="sv-hero__text">
               <h1 id="proj-title">Spotify Particle Visualizer</h1>
               <p className="sv-hero__lede">
-                It works. Spotify just won’t let <b>you</b> sign in. Here is why, how it’s built, and how to use it
-                anyway.
+                It works; Spotify just won’t let <b>you</b> sign in. Here’s why, and how to use it anyway.
               </p>
               <dl className="sv-meta">
                 <div>
@@ -97,7 +96,7 @@ export default function SpotifyViz() {
         <section className="sv-sec" id="why" aria-labelledby="why-h">
           <h2 id="why-h">Why can’t I sign in?</h2>
           <p className="sv-lead">
-            Spotify’s rules decide who can log in to an app like this one, not the app.
+            Spotify decides who can log in to an app like this one, and the app gets no say.
           </p>
           <SignInFlow />
         </section>
@@ -113,8 +112,8 @@ export default function SpotifyViz() {
         <section className="sv-sec" id="tech" aria-labelledby="tech-h">
           <h2 id="tech-h">Under the hood</h2>
           <p className="sv-lead">
-            No server. Everything from the microphone to the pixels happens in your browser, about sixty times a
-            second.
+            There’s no server: the microphone input, the analysis and the drawing all run in your browser, about sixty
+            times a second.
           </p>
           <SignalPath />
           <div className="sv-split">
@@ -137,12 +136,12 @@ export default function SpotifyViz() {
                   pipeline my own.
                 </li>
                 <li>
-                  <b>Raw microphone, not “clean” audio.</b> Browsers tune microphones for calls. Echo cancellation,
-                  noise suppression and auto-gain are off, or the beats get flattened.
+                  <b>Raw microphone audio.</b> Browsers tune microphones for calls, so I switched off echo
+                  cancellation, noise suppression and auto-gain; left on, they flatten the beats.
                 </li>
                 <li>
-                  <b>PKCE instead of a backend.</b> The app is static. PKCE lets a browser-only app sign in to Spotify
-                  without hiding a client secret on a server.
+                  <b>PKCE instead of a backend.</b> The app is static, and PKCE lets it sign in to Spotify without a
+                  client secret hidden on a server.
                 </li>
                 <li>
                   <b>One audio graph.</b> The analyser and Butterchurn share one AudioContext, so the meters and the
@@ -222,11 +221,10 @@ export default function SpotifyViz() {
           <h2 id="learned-h">What I kept</h2>
           <ul className="sv-list sv-list--plain">
             <li>
-              Elegance isn’t maximalism; it’s stability. The prettier engine lost to the one that runs on everyone’s
-              laptop.
+              Stability beats spectacle: the prettier engine lost to the one that runs on everyone’s laptop.
             </li>
             <li>
-              Treat real-time data as a material, not a constraint. When Spotify’s data went away, the room became the
+              Real-time data is a material you shape around, so when Spotify’s data went away, the room became the
               input.
             </li>
             <li>
@@ -241,7 +239,7 @@ export default function SpotifyViz() {
               <div className="sv-door__row">
                 <PixelIcon name="monitor" size={64} />
                 <p>
-                  The visualiser opens full screen. It asks for your microphone; nothing is recorded or sent anywhere.
+                  The visualiser opens full screen. It asks for your microphone, and it doesn’t record or send anything.
                 </p>
               </div>
               <div className="sv-dialog__btns">

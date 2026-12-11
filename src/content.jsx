@@ -35,11 +35,11 @@ export const PROJECTS = [
     meta: 'Usability research · Group · Imperial, autumn 2026',
     finding: (
       <>
-        Older users treat the NHS App as an inbox, not a tool: <b>9 of 10</b> went outside it to get health tasks
-        done.
+        Older users open the NHS App to read things and rarely to do things; <b>9 of 10</b> went outside it to get
+        health tasks done.
       </>
     ),
-    findingText: 'Older users treat the NHS App as an inbox, not a tool: 9 of 10 went outside it to get health tasks done.',
+    findingText: 'Older users open the NHS App to read things and rarely to do things; 9 of 10 went outside it to get health tasks done.',
     spin: 60,
   },
   {
@@ -103,7 +103,7 @@ export const ARCHIVE = [
     title: 'The terminal portfolio',
     status: 'Retired, still running',
     year: '2025',
-    text: 'My previous site: a retro command-line portfolio with typed commands, tabs and easter eggs. It is kept as it was.',
+    text: 'My previous site: a retro command-line portfolio with typed commands, tabs and easter eggs. I’ve left it as it was.',
     links: [{ label: 'Open the terminal', href: '/terminal/' }],
   },
 ];
@@ -157,7 +157,7 @@ const GROUPS = [
   },
   {
     h: 'Interface design',
-    note: 'Screens, from sketch to system.',
+    note: 'Screens, and the systems behind them.',
     skills: [
       ['Figma', 0.95, 'Figma: interfaces, flows and prototypes.'],
       ['Wireframing', 0.8, 'Wireframing: structure before style.'],
@@ -228,7 +228,7 @@ const GROUPS = [
   },
   {
     h: 'Standards I work to',
-    note: 'The rulebooks behind the work.',
+    note: 'The rulebooks I check my work against.',
     skills: [
       ['WCAG 2.2 AA', 0.85, 'WCAG 2.2 AA: accessible by default.'],
       ['ISO 9241‑210', 0.7, 'ISO 9241-210: human-centred design.'],

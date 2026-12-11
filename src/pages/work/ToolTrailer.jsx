@@ -203,8 +203,8 @@ const TESTS = [
 ];
 
 const VERSIONS = [
-  ['v1', 'Pivots modelled Ø8.3', 'Printed Ø7.96. M8 bolts would not fit.'],
-  ['v2', 'Clearance raised to Ø8.5', 'Still tight; holes drilled. Plunger would not thread in.'],
+  ['v1', 'Pivots modelled Ø8.3', 'Printed Ø7.96. M8 bolts wouldn’t fit.'],
+  ['v2', 'Clearance raised to Ø8.5', 'Still tight; I drilled the holes. Plunger wouldn’t thread in.'],
   ['v3', '0.2 mm slicer hole compensation', 'Holes fit as printed. The ride pin missed its hole.'],
   ['v4', 'Ride hole moved 13°, Ø7.0 latch holes with chamfer', 'One-motion ride lock, 10/10.'],
 ];
@@ -212,7 +212,7 @@ const VERSIONS = [
 const REQS = [
   ['R7 Fast, tool-free mode change', '≤ 10 s per wheel', 'Met', 'T2: 6.1 / 5.7 s; untrained users 23.3 s'],
   ['R8 Positive lock in every state', 'Locks first time; holds', 'Met', 'T3 38/40; T4 held; T5 0/10 drops'],
-  ['R4 Hands-free carry', 'Straps + hip wings', 'Partly met', 'Worn mode modelled, not built'],
+  ['R4 Hands-free carry', 'Straps + hip wings', 'Partly met', 'Worn mode modelled; no build yet'],
   ['R6 Handles stairs', 'Tri-star climbs stairs', 'Partly met', '169 mm clearance; Ø102 wheels limit kerbs'],
   ['R1 Low mass', 'Worn load ≤ 16 kg', 'Not verified', 'Hybrid build not yet weighed'],
   ['R2, R3, R5 Load, weather, towing', '≥ 25 kg; rain; stable at 15.5 mph', 'Untested', 'No load or ride trials (module rule)'],
@@ -248,7 +248,7 @@ export default function ToolTrailer() {
           fails the next.</b>
         </p>
         <p>
-          Campus facilities technicians do several short jobs a day. Tools are carried by hand, or pushed in a cabinet
+          Campus facilities technicians do several short jobs a day. They carry tools by hand or push them in a cabinet
           that can’t leave the building. Wet wheels can’t come indoors, lifts are out, and folding has to be quick and
           has to feel locked. Of five products I benchmarked, none did all three modes: only the Burley Travoy both tows
           and rolls, and nothing that tows can be worn.
@@ -270,7 +270,7 @@ export default function ToolTrailer() {
           <p className="note">Simplified side view. The shell is 550 × 350 mm: aluminium pan below the 122 mm split line, glass-filled nylon above.</p>
         </Suggestion>
         <p>
-          Four concepts were scored against weighted criteria, then re-scored against requirements R1–R8. A lift-shell
+          I scored four concepts against weighted criteria, then re-scored them against requirements R1–R8. A lift-shell
           backpack scored highest (3.36) and grew the tow mode and stair wheels. The wheel fold borrows from dinghy
           launching wheels (swing down one-handed, lock both ways) and a folding-table brace (a strut that snaps past
           centre). The strut on the wheel arm, the spring assist, the second lock and all the geometry are mine.
@@ -358,7 +358,7 @@ export default function ToolTrailer() {
         </div>
         <p>
           Every untrained user paused at the knee joint, so the next version gets a textured push pad with an arrow, and a
-          lock indicator that only lines up when it is locked.
+          lock indicator that only lines up once it’s locked.
         </p>
       </Chapter>
 

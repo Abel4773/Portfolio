@@ -273,10 +273,10 @@ export default function CrashData() {
         <ul className="plain-list">
           <li>Share with emergency care by default, with nothing else attached.</li>
           <li>Anonymise and minimise anything that leaves the hospital; delete raw data after about a month.</li>
-          <li>Ask for consent when the person can give it, not at the roadside when they can’t.</li>
+          <li>Ask for consent later, once the person can actually give it; at the roadside they often can’t.</li>
           <li>Keep employers and insurers out unless the rider opts in.</li>
         </ul>
-        <p>Small, self-selected samples: these are directions for design, not population estimates.</p>
+        <p>Small, self-selected samples, so read these as directions for design; they don’t estimate anything for the wider population.</p>
       </Chapter>
     </ProjectLayout>
   );

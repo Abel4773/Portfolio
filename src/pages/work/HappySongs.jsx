@@ -54,7 +54,7 @@ function SigSlider() {
             before.
           </>
         ) : (
-          <>At {N.toLocaleString('en-GB')} tracks, the same difference is not significant.</>
+          <>At {N.toLocaleString('en-GB')} tracks, the same difference isn’t significant.</>
         )}
       </p>
       <p className="note">Equal-sized groups assumed; t ≈ d·√(n₁n₂ / (n₁ + n₂)), two-sided p from the normal approximation.</p>
@@ -113,7 +113,7 @@ export default function HappySongs() {
         <Ridges />
       </Chapter>
 
-      <Chapter title="Significant is not the same as big" id="effect">
+      <Chapter title="Significant isn’t the same as big" id="effect">
         <p className="callout">
           Positive songs averaged 36.84 popularity, negative ones 36.09. t = 8.86, p &lt; 0.001, but <b>d = 0.043</b>.
         </p>
@@ -170,7 +170,7 @@ export default function HappySongs() {
         <ul className="plain-list">
           <li>Report effect sizes next to every p-value. With enough rows, everything is significant.</li>
           <li>A raw difference and a controlled one can point in opposite directions.</li>
-          <li>Popularity is a snapshot from one moment and genre labels overlap, so this is association, not cause.</li>
+          <li>Popularity is a snapshot from one moment and genre labels overlap, so this shows association and can’t show cause.</li>
         </ul>
       </Chapter>
     </ProjectLayout>

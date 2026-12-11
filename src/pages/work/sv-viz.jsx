@@ -220,7 +220,7 @@ export function SignInFlow() {
 /* ---------- How it got here: a hypertext map of versions and rule changes ---------- */
 
 const NODES = {
-  begin: { x: 365, y: 20, t: 'A Beginning', when: 'Aug 2025', info: 'August 2025. I wanted music to be experienced, not just analysed: the look of early-2000s media players, with modern real-time graphics.' },
+  begin: { x: 365, y: 20, t: 'A Beginning', when: 'Aug 2025', info: 'August 2025. I wanted to watch music move, with the look of early-2000s media players and modern real-time graphics behind it.' },
   v1: { x: 60, y: 160, t: 'v1 WebGL', when: '2025', info: 'Version 1: a hand-built Three.js shader engine generating frequency-reactive geometry. Expressive, but it needed more GPU than most browsers had.' },
   v2: { x: 365, y: 200, t: 'v2 Butterchurn', when: '2025', info: 'Version 2: I moved the visuals to Butterchurn, an open-source WebGL visualiser engine, so it runs on ordinary laptops. It ships 100 presets.' },
   v3: { x: 670, y: 160, t: 'v3 Microphone', when: '2025', info: 'Version 3: Spotify couldn’t feed the visuals live, so they follow live frequency analysis of the microphone. Spotify stays for playback control.' },
@@ -380,7 +380,7 @@ const STAGES = [
   { id: 'fft', x: 390, y: 40, w: 160, t: ['AnalyserNode'], s: 'FFT 2048', info: 'An AnalyserNode runs a 2048-point FFT every animation frame: 1,024 frequency bins, smoothing 0.8, a −90 to −10 dB window.' },
   { id: 'feat', x: 590, y: 40, w: 170, t: ['Features'], s: 'bands · RMS · beat', info: 'Bass, mid and treble are band averages; volume is RMS of the waveform. A beat is a jump above the recent average (last 20 samples, 200 ms cooldown), and tempo comes from the gaps between beats.' },
   { id: 'ui', x: 800, y: 40, w: 140, t: ['React UI'], s: 'meters · status', info: 'The features drive React state: the XP-style level meters, beat flashes and status windows.' },
-  { id: 'bc', x: 390, y: 170, w: 160, t: ['Butterchurn'], s: 'WebGL · mesh 32×24', info: 'Butterchurn, a WebGL visual engine, is connected to the same audio node. It warps a 32×24 mesh every frame, with pixel ratio capped at 2 for ordinary GPUs.' },
+  { id: 'bc', x: 390, y: 170, w: 160, t: ['Butterchurn'], s: 'WebGL · mesh 32×24', info: 'Butterchurn, a WebGL visual engine, listens to the same audio node. It warps a 32×24 mesh every frame, with pixel ratio capped at 2 for ordinary GPUs.' },
   { id: 'cv', x: 590, y: 170, w: 170, t: ['Canvas'], s: '100 presets', info: 'It renders full-screen to a canvas. 100 presets load from a CDN, and switching cross-fades over one to two seconds.' },
   { id: 'auth', x: 10, y: 300, w: 150, t: ['Spotify login'], s: 'OAuth + PKCE', info: 'Login is OAuth authorisation code with PKCE (S256): no server and no client secret. The token lives in the browser.' },
   { id: 'sdk', x: 200, y: 300, w: 150, t: ['Playback SDK'], s: 'Connect device', info: 'The Web Playback SDK turns the tab into a Spotify Connect device you can transfer playback to. It needs Premium and a browser with Widevine DRM.' },
@@ -506,7 +506,7 @@ export function BinRuler() {
           </text>
         ))}
         <text x={x(600)} y="56" textAnchor="middle" className="bins__unused">
-          bins 255–1,023: analysed, not used
+          bins 255–1,023: analysed but unused
         </text>
       </svg>
       <div className="range">

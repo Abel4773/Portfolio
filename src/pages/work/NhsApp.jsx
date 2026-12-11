@@ -139,7 +139,7 @@ function ThemeExplorer() {
         Among {groupName}, the top theme by {measure === 'reach' ? 'people' : 'mentions'} is <b>{top.name.toLowerCase()}</b>:{' '}
         {measure === 'reach' ? `${top.reach} of ${cols.length} people raised it.` : `${top.mentions} coded comments.`}
       </p>
-      <p className="note">Participant numbers run across the top; numbers in squares are coded comments. Five people a group: treat differences as patterns, not estimates.</p>
+      <p className="note">Participant numbers run across the top; numbers in squares are coded comments. With five people a group, read the differences as rough patterns.</p>
     </Suggestion>
   );
 }
@@ -189,7 +189,7 @@ function TaskStrip() {
         })}
       </svg>
       <figcaption>
-        Filled dots completed the task, open dots did not.{' '}
+        Filled dots completed the task; open dots didn’t.{' '}
         {sel
           ? (() => {
               const k = sel[0];
@@ -209,9 +209,9 @@ const INSIGHTS = [
   ['Care is split across apps and portals, so the NHS App can’t be the one place to check', 15, 7],
   ['Records appear without explanation, and alarm or mislead', 15, 5],
   ['Most features go undiscovered because nobody shows people how to use the app', 14, 7],
-  ['Login friction is accepted as the price of security, but it deters regular use', 13, 7],
+  ['People accept login friction as the price of security, but it puts them off regular use', 13, 7],
   ['People are mixed about their data but wary of machine advice: trust sits with people', 13, 6],
-  ['The app is used to receive, not to act, because talking to a person feels more certain', 12, 6],
+  ['People use the app to receive things and turn to a person to act on them, because a person feels more certain', 12, 6],
 ];
 
 export default function NhsApp() {
@@ -221,8 +221,8 @@ export default function NhsApp() {
       title="The NHS App, aged 65+"
       lede={
         <>
-          Older users treat the NHS App as an <b>inbox, not a tool</b>. Nine of ten went outside it to get health tasks
-          done.
+          Older users open the NHS App to <b>read things</b>, and rarely to get things done: nine of ten went outside
+          it for their health tasks.
         </>
       }
       meta={[
@@ -266,8 +266,8 @@ export default function NhsApp() {
         <TaskStrip />
         <p>
           Finding advice about knee pain took over three minutes on average, and half of the attempts ended without
-          an answer. Several people who were comfortable on a computer struggled on a phone, which is why we read the
-          barrier as the device, not the person.
+          an answer. Several people who were comfortable on a computer struggled on a phone, which is why we put the
+          barrier down to the phone itself.
         </p>
       </Chapter>
 
@@ -300,10 +300,10 @@ export default function NhsApp() {
 
       <Chapter title="Limits" id="limits">
         <ul className="plain-list">
-          <li>Ten self-selected people, mostly White British women in central London: patterns, not population estimates.</li>
+          <li>Ten self-selected people, mostly White British women in central London, so these are patterns that won’t hold for the wider population.</li>
           <li>Everyone already had the app installed, so the sample leans towards people with views on it.</li>
-          <li>Tech confidence was volunteered, not measured. Two of the three most confident participants had a medical background, so the groups are confounded.</li>
-          <li>All participants are anonymised as P01–P10. No quotes are reproduced here.</li>
+          <li>People described their own tech confidence; we never measured it. Two of the three most confident participants had a medical background, so the groups are confounded.</li>
+          <li>We anonymised everyone as P01–P10, and I haven’t reproduced any quotes here.</li>
         </ul>
       </Chapter>
     </ProjectLayout>

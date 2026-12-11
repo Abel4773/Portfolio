@@ -11,7 +11,7 @@ export default function WakeUp() {
         <h2 id="contact-title">
           Wide awake? <span>Hire me</span> anyway.
         </h2>
-        <p className="wake__lede">No spinning this time. If the work made the case, I would like to hear from you.</p>
+        <p className="wake__lede">No spinning this time. If the work made the case, I’d like to hear from you.</p>
         <a className="wake__email" href={`mailto:${CONTACT.email}`}>
           {CONTACT.email}
         </a>
