@@ -228,7 +228,7 @@ export default function NhsApp() {
       meta={[
         ['Module', 'FTRM research methods, Imperial MSc, autumn 2026'],
         ['Team', 'Group project'],
-        ['My part', 'Onboarding wireframes and a working prototype'],
+        ['My part', 'A share of the interviews and usability sessions, quantitative and qualitative analysis, onboarding wireframes and a working prototype'],
         ['Methods', 'Semi-structured interviews, observed usability tasks, thematic analysis'],
         ['Sample', '10 NHS App users aged 65+, all retired'],
       ]}
@@ -240,7 +240,8 @@ export default function NhsApp() {
         </p>
         <p>
           Ten retired NHS App users, recruited through retirement homes and pensioner forums, did a semi-structured
-          interview and then two tasks while we watched. Five had worked in healthcare and five had not. The team coded
+          interview and then two tasks while we watched; I ran a share of both and worked on the analysis, counting
+          and coding alike. Five had worked in healthcare and five had not. The team coded
           the transcripts in f4analyse into 275 segments, 11 themes and 59 sub-themes, then pulled 304 quotes onto a
           FigJam board and grouped them into eight insights.
         </p>
