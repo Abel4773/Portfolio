@@ -228,6 +228,7 @@ export default function NhsApp() {
       meta={[
         ['Module', 'FTRM research methods, Imperial MSc, autumn 2026'],
         ['Team', 'Group project'],
+        ['My part', 'Onboarding wireframes and a working prototype'],
         ['Methods', 'Semi-structured interviews, observed usability tasks, thematic analysis'],
         ['Sample', '10 NHS App users aged 65+, all retired'],
       ]}
@@ -296,6 +297,30 @@ export default function NhsApp() {
           </table>
         </div>
         </details>
+      </Chapter>
+
+      <Chapter title="Onboarding, wireframed and built" id="prototype" wide>
+        <p>
+          I wireframed the app’s current onboarding flow in Figma: 30 screens, from “Do you have an NHS login?” to
+          accepting the conditions of use. Then I turned them into a working, phone-sized prototype for usability
+          testing, built on the NHS prototype kit and the NHS App’s own styles, so older users could set up an account
+          and prove who they are without handing over anything real.
+        </p>
+        <figure>
+          <div className="photo" style={{ aspectRatio: '1297 / 985' }}>
+            <img src="/work/nhs-wireframes.webp" alt="Twelve phone wireframes of NHS App onboarding: app home, do you have an NHS login, set up your login, check your email, login details, mobile number, check your phone, prove who you are, GP surgery details, send a photo of your ID, choose a photo ID type and take a photo" loading="lazy" width="1297" height="985" />
+          </div>
+          <figcaption>
+            Screens 01–12 of 30. <a href="https://www.figma.com/design/mX8UUuiWg8JZvOQ1Y9WovB/NHS-App-onboarding-%E2%80%93-current-flow" target="_blank" rel="noreferrer">All 30 in Figma</a>
+          </figcaption>
+        </figure>
+        <p>Onboarding asks for some of the most sensitive details a person has, so the prototype keeps none of them:</p>
+        <ul className="plain-list">
+          <li>Every field accepts made-up details, and the facilitator hands participants a fictional set of details to type.</li>
+          <li>Passwords, security codes, names, dates of birth, postcodes and NHS Numbers get thrown away the moment the form is sent.</li>
+          <li>The ID photo and video screens show a live camera preview but never photograph, record, save or send anything.</li>
+          <li>The session log holds the time, a participant code, each page visited and the rule any error broke; it never holds what someone typed.</li>
+        </ul>
       </Chapter>
 
       <Chapter title="Limits" id="limits">
