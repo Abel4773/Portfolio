@@ -80,7 +80,10 @@ export const ARCHIVE = [
     status: null,
     year: '2025',
     text: 'A PS1-style avatar that shows what 12 apps know about you, from your own data exports. Cards link one app to another, and everything runs offline on your own computer.',
-    links: [{ label: 'Case study', href: '/work/who-knows-you' }],
+    links: [
+      { label: 'Case study', href: '/work/who-knows-you' },
+      { label: 'Source on GitHub', href: 'https://github.com/Abel4773/who-knows-you' },
+    ],
   },
   {
     title: 'Spotify Particle Visualizer',

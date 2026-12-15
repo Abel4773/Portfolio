@@ -246,6 +246,11 @@ export default function WhoKnowsYou() {
           <li>Support for more apps.</li>
           <li>Export your screen straight into the right format for a post.</li>
         </ol>
+        <p>
+          <a className="btn btn--ink" href="https://github.com/Abel4773/who-knows-you" target="_blank" rel="noreferrer">
+            Source and setup on GitHub
+          </a>
+        </p>
       </Chapter>
     </ProjectLayout>
   );
