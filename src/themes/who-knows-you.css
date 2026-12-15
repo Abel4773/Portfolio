@@ -1,0 +1,134 @@
+/* Who Knows You?: a late-90s desktop. Window grey, teal structure, pixel headings, cyan highlighter.
+   References: PS1 character select screens and the app's own boot desktop. */
+
+.proj--who-knows-you {
+  --lilac: #d4d0c8;
+  --lilac-2: #c4c0b8;
+  --lilac-3: #9fd8d2;
+  --ink: #101014;
+  --ink-2: #2e2e34;
+  --ink-3: #55555c;
+  --trance: #006d6d;
+  --lime: #7ff2e4;
+  --on-trance-2: #bfe6e2;
+  --rule: rgba(16, 16, 20, 0.16);
+  --rule-strong: rgba(16, 16, 20, 0.36);
+  --pixel: 'VT323', ui-monospace, monospace;
+  --radius: 4px;
+  background: var(--lilac);
+}
+.proj--who-knows-you .proj-hero {
+  background: transparent;
+}
+.proj--who-knows-you .proj-hero h1,
+.proj--who-knows-you .chapter h2 {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+.proj--who-knows-you .proj-hero h1 {
+  font-size: clamp(3.6rem, 1.6rem + 8vw, 8rem);
+}
+.proj--who-knows-you .chapter h2 {
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem);
+}
+.proj--who-knows-you .meta dt,
+.proj--who-knows-you figcaption {
+  font-family: var(--pixel);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.wky-hero-img {
+  width: 100%;
+  height: auto;
+}
+.wky-fig .photo {
+  background: transparent;
+  border-radius: 0;
+}
+.wky-fig .photo img {
+  object-fit: contain;
+}
+.wky-fig {
+  margin-block: var(--space-5);
+}
+.wky-phones {
+  max-width: 640px;
+}
+
+.wky-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin-block: var(--space-5);
+}
+.wky-decisions h3 {
+  font-family: var(--display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  margin: 0 0 var(--space-2);
+}
+.wky-decisions p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.wky-decisions b {
+  background: var(--lime);
+  padding: 0 0.15em;
+}
+
+/* Card picker in the suggestion panel */
+.wky-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.wky-card {
+  width: 100%;
+  height: 100%;
+  min-height: 2.5rem;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  text-align: left;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--lilac);
+  background: rgba(241, 238, 255, 0.07);
+  border: 2px solid var(--lime);
+  border-radius: 10px;
+  padding: var(--space-3);
+  cursor: pointer;
+  transition: opacity 0.25s, border-color 0.25s;
+}
+.wky-card strong {
+  font-family: var(--display);
+  font-size: var(--step-0);
+}
+.wky-card__app,
+.wky-card__state {
+  font-family: var(--pixel);
+  font-size: 1.1rem;
+  color: var(--on-trance-2);
+}
+.wky-card__state {
+  color: var(--lime);
+}
+.wky-card[aria-pressed='false'] {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: var(--on-trance-2);
+}
+.wky-card[aria-pressed='false'] .wky-card__state {
+  color: var(--on-trance-2);
+}
+
+@media (max-width: 680px) {
+  .wky-decisions {
+    grid-template-columns: 1fr;
+  }
+}

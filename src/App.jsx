@@ -7,6 +7,7 @@ import NhsApp from './pages/work/NhsApp.jsx';
 import CrashData from './pages/work/CrashData.jsx';
 import HappySongs from './pages/work/HappySongs.jsx';
 import SpotifyViz from './pages/work/SpotifyViz.jsx';
+import WhoKnowsYou from './pages/work/WhoKnowsYou.jsx';
 import WakeUp from './components/WakeUp.jsx';
 import { PROJECTS } from './content.jsx';
 
@@ -16,8 +17,9 @@ const PAGES = {
   'crash-data': CrashData,
   'happy-songs': HappySongs,
   'spotify-visualizer': SpotifyViz,
+  'who-knows-you': WhoKnowsYou,
 };
-const EXTRA_TITLES = { 'spotify-visualizer': 'Spotify Particle Visualizer' };
+const EXTRA_TITLES = { 'spotify-visualizer': 'Spotify Particle Visualizer', 'who-knows-you': 'Who Knows You?' };
 
 const BASE_TITLE = 'Abel Habtu: designer, behaviour science, how things break';
 
